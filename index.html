@@ -1,0 +1,3455 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE LAST KINGDOM – Vương Quốc Không Ngôi | Phygital Companion (UETup)</title>
+
+  <!-- Google Fonts: Lora (tiêu đề cổ điển hỗ trợ đủ tiếng Việt) & Be Vietnam Pro -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Lora:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- QRCode.js CDN để tạo tem QR in mặt trong nắp hộp -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FDF8F0',
+            creamDeep: '#F8F0E3',
+            ivory: '#FFFDF9',
+            chestnut: '#E5D8C5',
+            chestnutDark: '#C9B59C',
+            cocoa: '#3B2F2A',
+            sepia: '#6E5E54',
+            // Game 1: Road to the Crown
+            honey: '#F2C879',
+            honeyBg: '#FEF5E4',
+            mint: '#7FB5A4',
+            // Game 2: Blood Banquet
+            rose: '#E08E8E',
+            roseBg: '#FCEAEA',
+            lavender: '#A690B8',
+            // Game 3: Knights' Arena
+            powder: '#7FA6C9',
+            powderBg: '#E8F2FA',
+            peach: '#EBA881',
+            // Game 4: The Last Throne
+            sage: '#84B082',
+            sageBg: '#EAF4E9',
+            sand: '#DFB468'
+          },
+          fontFamily: {
+            serif: ['"Lora"', 'Georgia', 'serif'],
+            sans: ['"Be Vietnam Pro"', 'system-ui', 'sans-serif']
+          },
+          boxShadow: {
+            vintage: '0 8px 24px -6px rgba(96, 74, 54, 0.12), 0 2px 6px -1px rgba(96, 74, 54, 0.06)',
+            vintageSm: '0 3px 10px -2px rgba(96, 74, 54, 0.10)',
+            stamp: 'inset 0 0 0 2px rgba(255,253,249,0.75), 0 2px 6px rgba(59,47,42,0.12)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Nền giấy kem Pastel Vintage dịu mắt */
+    body {
+      background-color: #FDF8F0;
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(242, 200, 121, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 88% 12%, rgba(224, 142, 142, 0.16) 0%, transparent 36%),
+        radial-gradient(circle at 50% 92%, rgba(132, 176, 130, 0.16) 0%, transparent 45%),
+        repeating-linear-gradient(0deg, rgba(168, 142, 114, 0.025) 0px, rgba(168, 142, 114, 0.025) 1px, transparent 1px, transparent 28px);
+      color: #3B2F2A;
+      font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .vintage-card {
+      background-color: #FFFDF9;
+      border: 1.5px solid #E5D8C5;
+      border-radius: 1.25rem;
+      box-shadow: 0 8px 24px -6px rgba(96, 74, 54, 0.10), 0 2px 6px -1px rgba(96, 74, 54, 0.05);
+    }
+
+    .btn-vintage {
+      transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .btn-vintage:hover {
+      filter: brightness(0.97);
+      transform: translateY(-1px);
+    }
+    .btn-vintage:active {
+      transform: translateY(0px) scale(0.98);
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-fade { animation: fadeSlide 0.25s ease-out; }
+
+    @keyframes diceBounce {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.12); }
+      55% { transform: rotate(16deg) scale(0.95); }
+      80% { transform: rotate(-8deg) scale(1.06); }
+      100% { transform: rotate(0deg) scale(1); }
+    }
+    .animate-dice { animation: diceBounce 0.42s ease-in-out; }
+
+    @keyframes flipPop {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.26); }
+      100% { transform: scale(1); }
+    }
+    .piece-pop {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: flipPop 0.36s ease-out;
+    }
+
+    .peek-zone {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: #F8F0E3; }
+    ::-webkit-scrollbar-thumb { background: #D4C1A9; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #B89F80; }
+  </style>
+</head>
+<body class="antialiased selection:bg-honey/40 selection:text-cocoa">
+
+  <!-- =========================================================
+       THANH ĐIỀU HƯỚNG TRÊN CÙNG (HEADER)
+       ========================================================= -->
+  <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-md border-b border-chestnut shadow-vintageSm">
+    <div class="max-w-6xl mx-auto px-3 sm:px-5 py-2.5 flex items-center justify-between gap-2">
+      <!-- Thương hiệu -->
+      <button onclick="App.goTo('hub')" class="flex items-center gap-2.5 text-left min-w-0 group">
+        <div class="w-10 h-10 rounded-2xl bg-honeyBg border-2 border-honey flex items-center justify-center shrink-0 shadow-stamp group-hover:scale-105 transition">
+          <svg class="w-6 h-6 text-[#9B6E22]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm0 2h14v2H5v-2z"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="font-serif font-bold text-sm sm:text-base text-cocoa leading-tight truncate">THE LAST KINGDOM</div>
+          <div class="text-[11px] text-sepia truncate">Vương Quốc Không Ngôi • <span class="font-semibold text-[#9B6E22]">UETup</span></div>
+        </div>
+      </button>
+
+      <!-- Nút chức năng nhanh -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button onclick="App.goTo('hub')" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-creamDeep hover:bg-chestnut/50 text-cocoa border border-chestnut transition">
+          🏠 Trang Chủ
+        </button>
+
+        <button onclick="Campaign.openModal()" class="btn-vintage inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-honeyBg hover:bg-honey/40 text-[#7A5515] border border-honey">
+          <span>🏆</span>
+          <span class="hidden sm:inline">Bảng Điểm 4 Chặng</span>
+          <span class="sm:hidden">Điểm</span>
+        </button>
+
+        <button onclick="AIReferee.openDrawer()" class="btn-vintage inline-flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-xl text-xs font-bold bg-cocoa hover:bg-[#52423B] text-ivory shadow-vintageSm">
+          <span>⚖️</span>
+          <span class="hidden sm:inline">Trọng Tài AI</span>
+          <span class="sm:hidden">Luật AI</span>
+        </button>
+
+        <button id="sfx-toggle-btn" onclick="SoundFX.toggle()" title="Bật/tắt âm thanh" class="w-9 h-9 rounded-xl bg-creamDeep border border-chestnut flex items-center justify-center text-sm hover:bg-chestnut/40 transition">
+          🔔
+        </button>
+      </div>
+    </div>
+
+    <!-- Thanh chuyển nhanh 4 trò chơi -->
+    <div class="border-t border-chestnut/60 bg-cream/90">
+      <div class="max-w-6xl mx-auto px-3 sm:px-5 py-1.5 flex items-center gap-1.5 overflow-x-auto">
+        <button data-view="hub" onclick="App.goTo('hub')" class="top-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">✨ Tổng Quan</button>
+        <button data-view="road" onclick="App.goTo('road')" class="top-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">🏰 1. Road to the Crown</button>
+        <button data-view="blood" onclick="App.goTo('blood')" class="top-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">🩸 2. Blood Banquet</button>
+        <button data-view="arena" onclick="App.goTo('arena')" class="top-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">⚔️ 3. Knights' Arena</button>
+        <button data-view="throne" onclick="App.goTo('throne')" class="top-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-semibold transition">👑 4. The Last Throne</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       KHÔNG GIAN NỘI DUNG CHÍNH
+       ========================================================= -->
+  <main class="max-w-6xl mx-auto px-3 sm:px-5 py-5 pb-16">
+
+    <!-- =======================================================
+         MÀN HÌNH 0: TRANG CHỦ (HUB 4 TRÒ CHƠI)
+         ======================================================= -->
+    <section id="view-hub" class="view-section animate-fade space-y-6">
+      <!-- Hero Banner -->
+      <div class="vintage-card p-5 sm:p-8 relative overflow-hidden bg-gradient-to-br from-ivory via-[#FFF9EE] to-[#F7EFE2]">
+        <div class="max-w-3xl space-y-3 relative z-10">
+          <div class="inline-flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-honeyBg text-[#855B14] border border-honey">📦 HỘP BOARDGAME 4-IN-1 PHYGITAL</span>
+            <span class="px-3 py-1 rounded-full text-[11px] font-semibold bg-sageBg text-[#3D663B] border border-sage/60">⏱️ 10–20 phút/trò • 👥 2–8 người chơi</span>
+          </div>
+
+          <h1 class="font-serif text-2xl sm:text-4xl font-bold text-cocoa leading-snug">
+            Chào mừng đến với <span class="text-[#9E6B24]">The Last Kingdom</span>
+          </h1>
+          <p class="text-sm sm:text-base text-sepia leading-relaxed">
+            Trợ lý số đồng hành trọn vẹn cho cả <strong>4 trò chơi</strong> trong hộp boardgame <strong>Vương Quốc Không Ngôi</strong> (nhóm <strong>UETup</strong>). Học luật trực quan dưới 3 phút, chơi thử trực tiếp trên web hoặc dùng làm Quản trò AI – Xúc xắc – Sa bàn song song cùng bộ cờ giấy!
+          </p>
+
+          <div class="flex flex-wrap gap-2.5 pt-1">
+            <button onclick="Campaign.openModal()" class="btn-vintage px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-honey text-cocoa shadow-vintageSm">
+              🏆 Mở Bảng Điểm 4 Chặng Liên Hoàn
+            </button>
+            <button onclick="AIReferee.openDrawer()" class="btn-vintage px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold bg-ivory border border-chestnutDark text-cocoa">
+              ⚖️ Hỏi Trọng Tài Luật AI
+            </button>
+          </div>
+        </div>
+
+        <div class="hidden lg:flex absolute right-7 top-1/2 -translate-y-1/2 w-40 h-40 rounded-full bg-honeyBg/80 border-2 border-dashed border-honey items-center justify-center flex-col text-center p-4 rotate-6">
+          <span class="text-4xl mb-1">👑</span>
+          <span class="font-serif font-bold text-xs text-[#805717]">4 CHẶNG<br/>1 NGAI VÀNG</span>
+          <span class="text-[10px] text-sepia mt-0.5">UETup Edition</span>
+        </div>
+      </div>
+
+      <!-- Lưới 4 Trò Chơi -->
+      <div>
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-cocoa">Chọn Trò Chơi Để Hướng Dẫn Hoặc Chơi Ngay</h2>
+          <span class="text-xs text-sepia">4 trò chơi trọn vẹn</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <!-- Card 1 -->
+          <article class="vintage-card p-5 bg-gradient-to-br from-ivory to-honeyBg/80 border-honey/70 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-honey/35 text-[#7A5312]">CHẶNG 1 • ĐUA TỐC ĐỘ & MAP ĐỘNG</span>
+                <span class="w-11 h-11 rounded-2xl bg-ivory border border-honey flex items-center justify-center text-2xl shadow-sm">🏰</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cocoa">The Road to the Crown</h3>
+              <p class="text-xs font-semibold text-[#538575]">Con Đường Đến Ngai Vàng • 2–6 người • 10–15 phút</p>
+              <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+                Tung xúc xắc vượt bản đồ xếp động đầy <strong>Ô Quà (Thẻ Thưởng)</strong> và <strong>Ô Bom (Thẻ Phạt)</strong> để trở thành người đầu tiên chạm Cung Điện giữa bàn!
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="App.goTo('road', 'rules')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-ivory border border-honey text-cocoa">📖 Học Luật 3 Phút</button>
+              <button onclick="App.goTo('road', 'play')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-honey text-cocoa shadow-sm">🎲 Chơi Bàn Đua</button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="vintage-card p-5 bg-gradient-to-br from-ivory to-roseBg/85 border-rose/60 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-rose/30 text-[#8F3A3A]">CHẶNG 2 • SUY LUẬN ẨN VAI</span>
+                <span class="w-11 h-11 rounded-2xl bg-ivory border border-rose/70 flex items-center justify-center text-2xl shadow-sm">🩸</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cocoa">Blood Banquet</h3>
+              <p class="text-xs font-semibold text-[#755C8A]">Yến Tiệc Máu • 4–8 người • 15–20 phút</p>
+              <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+                5 vai trò hoàng gia (<em>Assassin, Royal Guard, Seer, Apothecary, Knight</em>). Tích hợp <strong>Quản Trò AI giọng Việt</strong> tự động để 100% thành viên cùng chơi!
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="App.goTo('blood', 'rules')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-ivory border border-rose text-cocoa">📖 Học Luật 3 Phút</button>
+              <button onclick="App.goTo('blood', 'play')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-rose text-ivory shadow-sm">🎙️ Quản Trò AI</button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="vintage-card p-5 bg-gradient-to-br from-ivory to-powderBg/90 border-powder/70 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-powder/30 text-[#2E587D]">CHẶNG 3 • CHIẾN THUẬT SA BÀN</span>
+                <span class="w-11 h-11 rounded-2xl bg-ivory border border-powder flex items-center justify-center text-2xl shadow-sm">⚔️</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cocoa">Knights' Arena</h3>
+              <p class="text-xs font-semibold text-[#B5653B]">Đấu Trường Hiệp Sĩ (Cờ Gánh) • 2 phe • 10–15 phút</p>
+              <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+                Chỉ huy 8 quân hiệp sĩ trên sa bàn 5×5, vận dụng <strong>Gánh – Vây – Mở Gánh</strong> để đổi màu chiêu hàng toàn bộ 16 quân cờ (có đấu Bot AI)!
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="App.goTo('arena', 'rules')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-ivory border border-powder text-cocoa">📖 Luật & Minh Họa</button>
+              <button onclick="App.goTo('arena', 'play')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-powder text-ivory shadow-sm">♟️ Chơi Cờ Gánh</button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="vintage-card p-5 bg-gradient-to-br from-ivory to-sageBg/90 border-sage/70 flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sage/30 text-[#345E33]">CHẶNG 4 • SINH TỒN ĐẠI SẢNH</span>
+                <span class="w-11 h-11 rounded-2xl bg-ivory border border-sage flex items-center justify-center text-2xl shadow-sm">👑</span>
+              </div>
+              <h3 class="font-serif text-xl font-bold text-cocoa">The Last Throne</h3>
+              <p class="text-xs font-semibold text-[#9C7228]">Ngôi Vua Cuối Cùng • 2–4 người/Bot • 10–20 phút</p>
+              <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+                Đặt <strong>35 Thẻ Hành Lang</strong> trên Đại Sảnh 6×6, trượt quân tránh văng viền & đâm trực diện, giành <strong>Ấn Tín Vương Quyền</strong> để trụ lại cuối cùng!
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="App.goTo('throne', 'rules')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-ivory border border-sage text-cocoa">📖 Học Luật 3 Phút</button>
+              <button onclick="App.goTo('throne', 'play')" class="btn-vintage py-2.5 px-3 rounded-xl text-xs font-bold bg-sage text-ivory shadow-sm">🧭 Chơi Đại Sảnh</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Bảng điểm chiến dịch + Tạo Tem QR nắp hộp -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 pt-2">
+        <div class="lg:col-span-5 vintage-card p-5 flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-honeyBg text-[#855B14] border border-honey">🏅 CHẾ ĐỘ LIÊN HOÀN 4 CHẶNG</span>
+            <h3 class="font-serif text-xl font-bold text-cocoa">Bảng Điểm Chiến Dịch Vương Quốc</h3>
+            <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+              Chơi liên tiếp 4 chặng để tìm ra vị Vua tối cao! Điểm được lưu tự động trên trình duyệt.
+            </p>
+            <div id="hub-campaign-preview" class="bg-creamDeep/80 rounded-xl p-3.5 border border-chestnut space-y-2 text-xs"></div>
+          </div>
+          <button onclick="Campaign.openModal()" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-cocoa text-ivory">
+            🏆 Quản Lý & Ghi Điểm 4 Chặng
+          </button>
+        </div>
+
+        <div class="lg:col-span-7 vintage-card p-5 space-y-4">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full text-[11px] font-bold bg-sageBg text-[#355E34] border border-sage/60">📦 IN ẤN PHYGITAL CHO NẮP HỘP</span>
+            <h3 class="font-serif text-xl font-bold text-cocoa mt-1">Tạo Tem QR Nắp Hộp (Pastel Vintage)</h3>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center">
+            <div class="sm:col-span-7 space-y-3">
+              <div>
+                <label class="block text-xs font-semibold text-cocoa mb-1">Đường dẫn (URL) Web App:</label>
+                <input id="qr-url-input" type="url" value="https://uetup-lastkingdom.app" class="w-full bg-cream border border-chestnutDark rounded-xl px-3 py-2 text-xs sm:text-sm text-cocoa focus:outline-none focus:border-[#9E6B24]" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-cocoa mb-1">Dòng chú thích in trên tem:</label>
+                <input id="qr-caption-input" type="text" value="QUÉT ĐỂ HỌC LUẬT 3 PHÚT & GỌI QUẢN TRÒ AI" class="w-full bg-cream border border-chestnutDark rounded-xl px-3 py-2 text-xs sm:text-sm text-cocoa focus:outline-none focus:border-[#9E6B24]" />
+              </div>
+              <div class="flex flex-wrap gap-2 pt-1">
+                <button onclick="QRTool.render()" class="btn-vintage px-3.5 py-2 rounded-xl text-xs font-bold bg-creamDeep border border-chestnutDark text-cocoa">🔄 Cập nhật tem</button>
+                <button onclick="QRTool.download()" class="btn-vintage px-4 py-2 rounded-xl text-xs font-bold bg-sage text-ivory shadow-sm">⬇️ Tải PNG</button>
+                <button onclick="QRTool.copyUrl()" class="btn-vintage px-3.5 py-2 rounded-xl text-xs font-semibold bg-ivory border border-chestnut text-sepia">📋 Copy Link</button>
+              </div>
+              <div id="qr-hidden-src" class="hidden"></div>
+            </div>
+
+            <div class="sm:col-span-5 flex flex-col items-center">
+              <div class="w-48 sm:w-full max-w-[210px] rounded-xl overflow-hidden border border-chestnutDark shadow-vintage bg-cream">
+                <canvas id="qr-vintage-canvas" width="900" height="1120" class="w-full h-auto block"></canvas>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TRÒ 1: THE ROAD TO THE CROWN
+         ======================================================= -->
+    <section id="view-road" class="view-section hidden animate-fade space-y-5">
+      <div class="vintage-card p-5 bg-gradient-to-r from-honeyBg via-ivory to-[#EDF7F3] border-honey">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-honey/40 text-[#7A5312]">CHẶNG 1 • ĐUA TỐC ĐỘ & MAP ĐỘNG</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">🏰 The Road to the Crown</h2>
+            <p class="text-xs sm:text-sm text-sepia">Con Đường Đến Ngai Vàng — Vượt ô Quà & ô Bom, ai tới Cung Điện giữa bàn trước thắng trước!</p>
+          </div>
+          <div class="flex bg-ivory p-1 rounded-2xl border border-honey shrink-0 self-start sm:self-center">
+            <button id="road-tab-rules" onclick="App.setSubMode('road','rules')" class="px-4 py-2 rounded-xl text-xs font-bold transition">📖 Hướng Dẫn 3 Phút</button>
+            <button id="road-tab-play" onclick="App.setSubMode('road','play')" class="px-4 py-2 rounded-xl text-xs font-bold transition">🎲 Chơi & Công Cụ</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="road-panel-rules" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div class="vintage-card p-4 bg-honeyBg/45 border-honey/60 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-ivory border border-honey flex items-center justify-center text-xl">♟️</div>
+            <h3 class="font-serif font-bold text-base text-cocoa">1. Xuất Phát & Map Động</h3>
+            <p class="text-xs text-sepia leading-relaxed">Mỗi người dùng <strong>01 quân cờ</strong>, xuất phát tại vị trí bắt đầu <strong>cùng màu</strong>. Xếp lại các mảnh bản đồ mỗi ván để đổi hành trình.</p>
+          </div>
+          <div class="vintage-card p-4 bg-ivory border-chestnut space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-honeyBg border border-honey flex items-center justify-center text-xl">🎲</div>
+            <h3 class="font-serif font-bold text-base text-cocoa">2. Tung Xúc Xắc</h3>
+            <p class="text-xs text-sepia leading-relaxed">Đến lượt, tung xúc xắc và di chuyển quân cờ đúng số nút đã tung được tiến về trung tâm.</p>
+          </div>
+          <div class="vintage-card p-4 bg-[#EDF7F3] border-mint/70 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-ivory border border-mint flex items-center justify-center text-xl">🎁</div>
+            <h3 class="font-serif font-bold text-base text-[#2D6152]">3. Ô Quà (Thẻ Thưởng)</h3>
+            <p class="text-xs text-sepia leading-relaxed">Bốc từ tập <strong>Thẻ Thưởng</strong>. Thẻ hành động thao tác ngay; thẻ vật phẩm giữ lại. Dùng xong trả lại tập thẻ và trộn đều.</p>
+          </div>
+          <div class="vintage-card p-4 bg-roseBg/60 border-rose/60 space-y-2">
+            <div class="w-10 h-10 rounded-xl bg-ivory border border-rose flex items-center justify-center text-xl">💣</div>
+            <h3 class="font-serif font-bold text-base text-[#8C3B3B]">4. Ô Bom (Thẻ Phạt)</h3>
+            <p class="text-xs text-sepia leading-relaxed">Bốc từ tập <strong>Thẻ Phạt</strong>. Thẻ hành động thao tác ngay; thẻ vật phẩm giữ lại. Dùng xong trả lại tập thẻ và trộn đều.</p>
+          </div>
+        </div>
+
+        <div class="vintage-card p-5 bg-honeyBg/60 border-honey flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <span class="text-4xl">👑</span>
+            <div>
+              <h4 class="font-serif font-bold text-lg text-cocoa">Điều Kiện Chiến Thắng</h4>
+              <p class="text-xs sm:text-sm text-sepia">Người chơi hoàn thành đường đua khi tiến tới <strong>Cung Điện to ở chính giữa bàn cờ</strong>. Ai đến trước thắng trước!</p>
+            </div>
+          </div>
+          <button onclick="App.setSubMode('road','play')" class="btn-vintage shrink-0 px-5 py-2.5 rounded-xl text-xs font-bold bg-honey text-cocoa">Mở Bàn Đua Ngay ➔</button>
+        </div>
+
+        <div class="vintage-card p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#8C6118]">⚡ Kiểm Tra Nhanh 30 Giây</span>
+          <p class="text-sm font-semibold text-cocoa">Sau khi dùng xong một Thẻ Vật Phẩm bốc từ Ô Quà hoặc Ô Bom, bạn xử lý lá thẻ đó thế nào?</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="QuizHelper.check('road', false, 'Chưa chính xác! Thẻ vật phẩm sau khi dùng xong phải trả lại vào tập thẻ tương ứng và trộn đều.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">A. Loại hẳn ra khỏi trò chơi</button>
+            <button onclick="QuizHelper.check('road', true, 'Chuẩn xác! Thẻ vật phẩm được giữ lại cho tới khi dùng, dùng xong trả lại tập thẻ tương ứng và trộn đều.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">B. Trả lại tập thẻ tương ứng và trộn đều</button>
+          </div>
+          <div id="quiz-res-road" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="road-panel-play" class="hidden space-y-5">
+        <div id="road-play-root"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TRÒ 2: BLOOD BANQUET
+         ======================================================= -->
+    <section id="view-blood" class="view-section hidden animate-fade space-y-5">
+      <div class="vintage-card p-5 bg-gradient-to-r from-roseBg via-ivory to-[#F4EFF8] border-rose/70">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose/25 text-[#8F3A3A]">CHẶNG 2 • SUY LUẬN ẨN VAI (4–8 NGƯỜI)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">🩸 Blood Banquet — Yến Tiệc Máu</h2>
+            <p class="text-xs sm:text-sm text-sepia">Lập luận, ẩn mình và tìm ra kẻ Ám Sát giữa bữa tiệc hoàng gia — Có Quản Trò AI tự động 100%!</p>
+          </div>
+          <div class="flex bg-ivory p-1 rounded-2xl border border-rose/70 shrink-0 self-start sm:self-center">
+            <button id="blood-tab-rules" onclick="App.setSubMode('blood','rules')" class="px-4 py-2 rounded-xl text-xs font-bold transition">📖 Hướng Dẫn 3 Phút</button>
+            <button id="blood-tab-play" onclick="App.setSubMode('blood','play')" class="px-4 py-2 rounded-xl text-xs font-bold transition">🎙️ Quản Trò AI</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="blood-panel-rules" class="space-y-4">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+          <div class="vintage-card p-4 bg-roseBg/70 border-rose space-y-1.5">
+            <div class="flex items-center justify-between"><span class="text-2xl">🗡️</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-rose text-ivory">Ám Sát</span></div>
+            <h4 class="font-serif font-bold text-cocoa">Assassin</h4>
+            <p class="text-xs text-sepia leading-relaxed">Thức giấc cùng đồng bọn ban đêm, thống nhất chọn <strong>01 nạn nhân</strong> để tiêu diệt.</p>
+          </div>
+          <div class="vintage-card p-4 bg-honeyBg/60 border-honey space-y-1.5">
+            <div class="flex items-center justify-between"><span class="text-2xl">🛡️</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-ivory">Hiệp Sĩ</span></div>
+            <h4 class="font-serif font-bold text-cocoa">Royal Guard</h4>
+            <p class="text-xs text-sepia leading-relaxed">Bảo vệ 01 người khỏi bị ám sát đêm nay. <strong>KHÔNG tự chọn mình 2 đêm liên tiếp.</strong></p>
+          </div>
+          <div class="vintage-card p-4 bg-[#F4EFF8] border-lavender space-y-1.5">
+            <div class="flex items-center justify-between"><span class="text-2xl">🔮</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-ivory">Hiệp Sĩ</span></div>
+            <h4 class="font-serif font-bold text-cocoa">Seer</h4>
+            <p class="text-xs text-sepia leading-relaxed">Soi danh tính 01 người bất kỳ để biết thuộc <strong>Phe Hiệp Sĩ</strong> hay <strong>Phe Ám Sát</strong>.</p>
+          </div>
+          <div class="vintage-card p-4 bg-sageBg/70 border-sage space-y-1.5">
+            <div class="flex items-center justify-between"><span class="text-2xl">🧪</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-ivory">Hiệp Sĩ</span></div>
+            <h4 class="font-serif font-bold text-cocoa">Apothecary</h4>
+            <p class="text-xs text-sepia leading-relaxed">Có <strong>02 bình thuốc</strong> dùng 1 lần cả ván: 01 bình cứu người và 01 bình đầu độc.</p>
+          </div>
+          <div class="vintage-card p-4 bg-powderBg/60 border-powder space-y-1.5">
+            <div class="flex items-center justify-between"><span class="text-2xl">⚔️</span><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-mint text-ivory">Hiệp Sĩ</span></div>
+            <h4 class="font-serif font-bold text-cocoa">Knight</h4>
+            <p class="text-xs text-sepia leading-relaxed">Không có năng lực ban đêm. Dùng lập luận sắc bén và lá phiếu ban ngày tìm hung thủ.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 vintage-card p-4 overflow-x-auto">
+            <h4 class="font-serif font-bold text-base text-cocoa mb-2">📋 Bảng Thiết Lập Số Người Chơi (4–8)</h4>
+            <table class="w-full text-center text-xs border-collapse">
+              <thead>
+                <tr class="bg-roseBg/70 text-cocoa border-b border-rose/40">
+                  <th class="py-2 px-2 rounded-tl-lg">Số người</th><th>Assassin</th><th>Guard</th><th>Seer</th><th>Apothecary</th><th class="rounded-tr-lg">Knight</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-chestnut text-cocoa">
+                <tr><td class="py-2 font-bold text-[#943B3B]">4 người</td><td>1</td><td>1</td><td>1</td><td class="text-sepia/50">0</td><td>1</td></tr>
+                <tr><td class="py-2 font-bold text-[#943B3B]">5 người</td><td>1</td><td>1</td><td>1</td><td>1</td><td>1</td></tr>
+                <tr><td class="py-2 font-bold text-[#943B3B]">6 người</td><td>1</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+                <tr><td class="py-2 font-bold text-[#943B3B]">7 người</td><td>2</td><td>1</td><td>1</td><td>1</td><td>2</td></tr>
+                <tr><td class="py-2 font-bold text-[#943B3B]">8 người</td><td>2</td><td>1</td><td>1</td><td>1</td><td>3</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="vintage-card p-4 space-y-1.5">
+              <h4 class="font-serif font-bold text-base text-cocoa">🌙 Pha Ban Đêm → ☀️ Pha Ban Ngày</h4>
+              <p class="text-xs text-sepia leading-relaxed">
+                <strong>Ban đêm:</strong> Gọi theo đúng thứ tự: <strong>Royal Guard → Seer → Assassin → Apothecary</strong>.<br/>
+                <strong>Ban ngày:</strong> Công bố nạn nhân (quản trò thu thẻ, <strong>giữ kín vai trò</strong>). Thảo luận 2–3 phút, đếm <strong>1–2–3</strong> đồng thời chỉ tay bỏ phiếu loại người nhiều phiếu nhất.
+              </p>
+            </div>
+            <div class="vintage-card p-4 bg-roseBg/35 border-rose/50 space-y-1.5">
+              <h4 class="font-serif font-bold text-base text-cocoa">🏆 Điều Kiện Chiến Thắng</h4>
+              <p class="text-xs text-sepia leading-relaxed">
+                • <strong>Phe Hiệp Sĩ thắng:</strong> Toàn bộ Phe Ám Sát bị tiêu diệt.<br/>
+                • <strong>Phe Ám Sát thắng:</strong> Số Ám Sát còn sống <strong>≥</strong> số Hiệp Sĩ còn sống.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="vintage-card p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#943B3B]">⚡ Kiểm Tra Nhanh 30 Giây</span>
+          <p class="text-sm font-semibold text-cocoa">Khi một người chơi bị loại vào ban đêm hoặc ban ngày, vai trò của họ có được lật công khai không?</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="QuizHelper.check('blood', false, 'Không! Quản trò thu thẻ và GIỮ BÍ MẬT vai trò của người bị loại cho tới cuối ván.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">A. Lật ngửa công khai cho cả bàn xem</button>
+            <button onclick="QuizHelper.check('blood', true, 'Chính xác! Quản trò thu thẻ và vai trò vẫn được giữ bí mật.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">B. Quản trò thu thẻ và giữ bí mật vai trò</button>
+          </div>
+          <div id="quiz-res-blood" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="blood-panel-play" class="hidden space-y-5">
+        <div id="blood-play-root"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TRÒ 3: KNIGHTS' ARENA (CỜ GÁNH)
+         ======================================================= -->
+    <section id="view-arena" class="view-section hidden animate-fade space-y-5">
+      <div class="vintage-card p-5 bg-gradient-to-r from-powderBg via-ivory to-[#FDF1E8] border-powder">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-powder/30 text-[#2E587D]">CHẶNG 3 • CỜ GÁNH CHIẾN THUẬT (2 PHE)</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">⚔️ Knights' Arena — Đấu Trường Hiệp Sĩ</h2>
+            <p class="text-xs sm:text-sm text-sepia">Đổi màu chiêu hàng toàn bộ 16 quân cờ bằng 3 binh pháp: Gánh, Vây và Mở Gánh!</p>
+          </div>
+          <div class="flex bg-ivory p-1 rounded-2xl border border-powder shrink-0 self-start sm:self-center">
+            <button id="arena-tab-rules" onclick="App.setSubMode('arena','rules')" class="px-4 py-2 rounded-xl text-xs font-bold transition">📖 Luật & Minh Họa</button>
+            <button id="arena-tab-play" onclick="App.setSubMode('arena','play')" class="px-4 py-2 rounded-xl text-xs font-bold transition">♟️ Chơi Sa Bàn 5×5</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="arena-panel-rules" class="space-y-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+          <div class="lg:col-span-7 space-y-3.5">
+            <div class="vintage-card p-4 space-y-2">
+              <h3 class="font-serif font-bold text-base text-cocoa">📋 Thiết Lập & Di Chuyển</h3>
+              <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+                • Mỗi bên chỉ huy <strong>08 quân hiệp sĩ</strong> dàn hàng ở mép xuất phát trên sa bàn 5×5.<br/>
+                • Đến lượt, di chuyển 1 quân tiến <strong>01 ô</strong> theo đường kẻ kết nối (ngang, dọc hoặc chéo) vào giao điểm trống tiếp giáp.
+              </p>
+            </div>
+
+            <div class="vintage-card p-4 bg-powderBg/40 border-powder/60 space-y-2.5">
+              <h3 class="font-serif font-bold text-base text-[#274F73]">🔥 3 Binh Pháp Đổi Màu Chiêu Hàng</h3>
+              <ul class="space-y-2 text-xs sm:text-sm text-cocoa leading-relaxed">
+                <li>• <strong class="text-[#274F73]">Gánh (Flanking):</strong> Đưa 1 quân vào chính giữa 2 quân địch đối xứng trên 1 đường thẳng → Cả 2 quân địch lập tức đổi màu sang quân bạn.</li>
+                <li>• <strong class="text-[#274F73]">Vây (Encirclement):</strong> Bao vây khiến 1 hoặc nhóm quân địch hết mọi nước đi hợp lệ → Toàn bộ quân bị chẹt lập tức đổi màu.</li>
+                <li>• <strong class="text-[#B5653B]">Mở Gánh (Counter-Play):</strong> Chủ động dâng ô trống dụ địch đi vào gánh, để lượt sau đáp trả bằng cú gánh ngược lật ngược thế trận!</li>
+              </ul>
+            </div>
+
+            <div class="vintage-card p-4 bg-[#FDF1E8] border-peach/70 space-y-1.5">
+              <h3 class="font-serif font-bold text-base text-[#944E25]">🏆 Điều Kiện Khải Hoàn</h3>
+              <p class="text-xs sm:text-sm text-sepia leading-relaxed">
+                1. <strong>Đồng hóa toàn bộ sa bàn:</strong> Đổi màu toàn bộ 16 quân cờ về cùng 1 màu.<br/>
+                2. <strong>Phong tỏa toàn cục:</strong> Khóa chặt khiến đối phương không còn nước đi hợp lệ.
+              </p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-5 vintage-card p-4 flex flex-col items-center justify-between space-y-3 bg-cream">
+            <div class="w-full space-y-2">
+              <p class="text-xs font-bold uppercase tracking-wider text-center text-[#2E587D]">Xem Minh Họa Động 3 Binh Pháp</p>
+              <div class="grid grid-cols-3 gap-1.5">
+                <button id="demo-btn-ganh" onclick="ArenaGame.setDemo('ganh')" class="py-2 rounded-xl text-xs font-bold border transition">Gánh</button>
+                <button id="demo-btn-vay" onclick="ArenaGame.setDemo('vay')" class="py-2 rounded-xl text-xs font-bold border transition">Vây</button>
+                <button id="demo-btn-moganh" onclick="ArenaGame.setDemo('moganh')" class="py-2 rounded-xl text-xs font-bold border transition">Mở Gánh</button>
+              </div>
+            </div>
+            <div id="arena-demo-svg" class="w-full max-w-[270px] aspect-square"></div>
+            <div class="w-full text-center space-y-2">
+              <p id="arena-demo-desc" class="text-xs text-cocoa bg-ivory border border-chestnut rounded-xl p-2.5 min-h-[52px] flex items-center justify-center"></p>
+              <button id="arena-demo-play-btn" onclick="ArenaGame.toggleDemoStep()" class="btn-vintage w-full py-2.5 rounded-xl text-xs font-bold bg-powder text-ivory">▶ Xem Thực Hiện Nước Đi</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="vintage-card p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#2E587D]">⚡ Kiểm Tra Nhanh 30 Giây</span>
+          <p class="text-sm font-semibold text-cocoa">Khi bạn Gánh hoặc Vây thành công quân đối phương, điều gì xảy ra?</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="QuizHelper.check('arena', true, 'Chính xác! Quân địch lập tức đổi màu chiêu hàng về phe bạn. Tổng số quân trên bàn luôn giữ nguyên 16 quân.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">A. Quân địch lập tức đổi màu thành quân của bạn</button>
+            <button onclick="QuizHelper.check('arena', false, 'Chưa đúng! Quân bị ăn không rời khỏi bàn mà lập tức ĐỔI MÀU sang phe bạn.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">B. Quân địch bị nhấc bỏ ra khỏi bàn cờ</button>
+          </div>
+          <div id="quiz-res-arena" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="arena-panel-play" class="hidden space-y-5">
+        <div id="arena-play-root"></div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         TRÒ 4: THE LAST THRONE
+         ======================================================= -->
+    <section id="view-throne" class="view-section hidden animate-fade space-y-5">
+      <div class="vintage-card p-5 bg-gradient-to-r from-sageBg via-ivory to-[#FBF3E2] border-sage">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sage/30 text-[#305A2E]">CHẶNG 4 • ĐẠI SẢNH 6×6 & 35 THẺ HÀNH LANG</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-cocoa mt-1">👑 The Last Throne — Ngôi Vua Cuối Cùng</h2>
+            <p class="text-xs sm:text-sm text-sepia">Đặt thẻ nối đường, trượt quân khéo léo để trở thành Hiệp Sĩ cuối cùng trụ lại trên Đại Sảnh 6×6!</p>
+          </div>
+          <div class="flex bg-ivory p-1 rounded-2xl border border-sage shrink-0 self-start sm:self-center">
+            <button id="throne-tab-rules" onclick="App.setSubMode('throne','rules')" class="px-4 py-2 rounded-xl text-xs font-bold transition">📖 Hướng Dẫn 3 Phút</button>
+            <button id="throne-tab-play" onclick="App.setSubMode('throne','play')" class="px-4 py-2 rounded-xl text-xs font-bold transition">🧭 Chơi Đại Sảnh 6×6</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="throne-panel-rules" class="space-y-4">
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div class="vintage-card p-4 bg-sageBg/45 border-sage/60 space-y-2">
+            <h3 class="font-serif font-bold text-base text-[#2F592E]">1. Chuẩn Bị Bàn Chơi</h3>
+            <ul class="text-xs sm:text-sm text-cocoa space-y-1.5 leading-relaxed">
+              <li>• Đặt <strong>Bàn cờ Đại Sảnh 6×6</strong> ở giữa bàn.</li>
+              <li>• Mỗi người chọn 1 Quân Hiệp Sĩ đặt vào một vạch xuất phát ở <strong>mép viền ngoài</strong>.</li>
+              <li>• Xáo kỹ <strong>35 Thẻ Hành Lang</strong> úp làm chồng bài chung, chia mỗi người <strong>3 thẻ</strong> giữ kín trên tay.</li>
+              <li>• Đặt ngửa thẻ <strong>Ấn Tín Vương Quyền</strong> cạnh chồng bài rút.</li>
+            </ul>
+          </div>
+
+          <div class="vintage-card p-4 bg-[#FBF4E5] border-sand space-y-2">
+            <h3 class="font-serif font-bold text-base text-[#855C18]">2. Trình Tự Lượt Chơi (3 Bước)</h3>
+            <ol class="text-xs sm:text-sm text-cocoa space-y-1.5 leading-relaxed list-decimal list-inside">
+              <li><strong>Đặt thẻ:</strong> Chọn 1 trong 3 thẻ đặt ngửa vào ô trống ngay trước mặt quân mình (<em>xoay 90° tùy ý</em>).</li>
+              <li><strong>Di chuyển:</strong> Trượt quân dọc hết đường dẫn vừa nối. <em>Bất kỳ Hiệp Sĩ nào khác đứng sát ô vừa đặt cũng phải trượt theo đường nối với họ!</em></li>
+              <li><strong>Rút thẻ:</strong> Rút 1 thẻ mới để giữ đủ 3 thẻ trên tay.</li>
+            </ol>
+          </div>
+
+          <div class="vintage-card p-4 bg-roseBg/50 border-rose/60 space-y-2">
+            <h3 class="font-serif font-bold text-base text-[#8F3A3A]">3. Quy Tắc Bị Loại & Bắt Buộc Sinh Tồn</h3>
+            <ul class="text-xs sm:text-sm text-cocoa space-y-1.5 leading-relaxed">
+              <li>• <strong>Văng khỏi bàn cờ:</strong> Đường dẫn chạm mép ngoài → bị loại ngay.</li>
+              <li>• <strong>Đâm trực diện:</strong> 2 Hiệp Sĩ trượt ngược chiều tông vào nhau trên cùng đường → <strong>cả hai cùng bị loại</strong>.</li>
+              <li>• <strong>Bắt buộc sinh tồn:</strong> Còn thẻ/góc xoay giúp sống sót thì <strong>bắt buộc đi nước đó</strong>.</li>
+              <li>• <strong>Trả bài:</strong> Người bị loại úp bài trên tay xáo vào <strong>đáy chồng bài chung</strong>.</li>
+            </ul>
+          </div>
+
+          <div class="vintage-card p-4 bg-ivory border-chestnut space-y-2">
+            <h3 class="font-serif font-bold text-base text-cocoa">4. Ấn Tín Vương Quyền & Chiến Thắng</h3>
+            <ul class="text-xs sm:text-sm text-cocoa space-y-1.5 leading-relaxed">
+              <li>• <strong>Ấn Tín Vương Quyền:</strong> Khi chồng bài hết sạch, người đầu tiên không rút được thẻ nhận Ấn Tín. Khi có người bị loại trả bài, người giữ Ấn Tín <strong>ưu tiên rút đầu tiên</strong>, rồi theo chiều kim đồng hồ.</li>
+              <li>• <strong>Thắng tuyệt đối:</strong> Hiệp Sĩ duy nhất trụ lại. <strong>Đồng chiến thắng (Hòa)</strong> nếu các người cuối cùng bị loại cùng nước đi hoặc cùng sống khi kín 35 thẻ.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="vintage-card p-5 space-y-3">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-[#325E30]">⚡ Kiểm Tra Nhanh 30 Giây</span>
+          <p class="text-sm font-semibold text-cocoa">Trong The Last Throne, hai Quân Hiệp Sĩ trượt ngược chiều và tông vào nhau trên cùng đường nối thì sao?</p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <button onclick="QuizHelper.check('throne', false, 'Sai rồi! Theo quy tắc Đâm Trực Diện, cả hai Quân Hiệp Sĩ cùng bị loại ngay lập tức.')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">A. Người vừa đặt thẻ thắng, người kia bị loại</button>
+            <button onclick="QuizHelper.check('throne', true, 'Chính xác! Cả hai cùng bị loại ngay lập tức (nếu đó là 2 người cuối cùng thì đồng chiến thắng).')" class="btn-vintage p-3 rounded-xl bg-cream border border-chestnut text-left text-xs font-medium text-cocoa">B. Cả hai cùng bị loại ngay lập tức</button>
+          </div>
+          <div id="quiz-res-throne" class="hidden"></div>
+        </div>
+      </div>
+
+      <div id="throne-panel-play" class="hidden space-y-5">
+        <div id="throne-play-root"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       DRAWER TRƯỢT: TRỌNG TÀI LUẬT AI
+       ========================================================= -->
+  <div id="ai-drawer-backdrop" class="fixed inset-0 z-50 hidden bg-cocoa/40 backdrop-blur-sm transition-opacity" onclick="AIReferee.closeDrawer()"></div>
+  <aside id="ai-drawer" class="fixed top-0 right-0 bottom-0 z-50 w-full max-w-md bg-ivory border-l-2 border-chestnut shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-4 bg-gradient-to-r from-honeyBg to-creamDeep border-b border-chestnut flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <div class="w-10 h-10 rounded-xl bg-ivory border border-honey flex items-center justify-center text-xl shadow-sm">⚖️</div>
+        <div>
+          <h3 class="font-serif font-bold text-base text-cocoa">Trọng Tài Luật AI</h3>
+          <p class="text-[11px] text-sepia">Phân xử chuẩn xác cả 4 trò chơi</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1.5">
+        <button onclick="AIReferee.resetChat()" title="Làm mới hội thoại" class="px-2.5 py-1.5 rounded-lg text-xs bg-ivory border border-chestnut text-sepia hover:text-cocoa">🗑️</button>
+        <button onclick="AIReferee.closeDrawer()" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-cocoa text-ivory">Đóng ✕</button>
+      </div>
+    </div>
+
+    <div class="p-3 bg-cream border-b border-chestnut space-y-1.5">
+      <p class="text-[11px] font-semibold text-sepia">Hỏi nhanh tình huống hay tranh cãi:</p>
+      <div class="flex flex-wrap gap-1.5">
+        <button onclick="AIReferee.ask('Royal Guard có tự cứu mình 2 đêm liên tiếp được không?')" class="text-[11px] px-2.5 py-1 rounded-full bg-roseBg border border-rose/50 text-[#8A3636] hover:bg-rose/25 transition text-left">🛡️ Royal Guard 2 đêm liền?</button>
+        <button onclick="AIReferee.ask('Trong The Last Throne 2 quân đâm trực diện nhau thì sao?')" class="text-[11px] px-2.5 py-1 rounded-full bg-sageBg border border-sage/60 text-[#305A2E] hover:bg-sage/25 transition text-left">👑 2 quân đâm nhau?</button>
+        <button onclick="AIReferee.ask('Luật Mở Gánh trong Cờ Gánh Knights Arena là gì?')" class="text-[11px] px-2.5 py-1 rounded-full bg-powderBg border border-powder/60 text-[#2E587D] hover:bg-powder/25 transition text-left">⚔️ Mở Gánh là gì?</button>
+        <button onclick="AIReferee.ask('Bốc thẻ vật phẩm Road to the Crown dùng xong làm gì?')" class="text-[11px] px-2.5 py-1 rounded-full bg-honeyBg border border-honey text-[#7A5312] hover:bg-honey/35 transition text-left">🏰 Thẻ vật phẩm dùng xong?</button>
+      </div>
+    </div>
+
+    <div id="ai-chat-list" class="flex-1 overflow-y-auto p-4 space-y-3 bg-cream/60"></div>
+
+    <form id="ai-drawer-form" class="p-3 bg-ivory border-t border-chestnut flex items-center gap-2">
+      <input id="ai-drawer-input" type="text" placeholder="Nhập câu hỏi về luật chơi..." class="flex-1 bg-cream border border-chestnutDark rounded-xl px-3.5 py-2.5 text-sm text-cocoa focus:outline-none focus:border-[#9E6B24]" autocomplete="off" />
+      <button id="ai-drawer-send" type="submit" class="btn-vintage px-4 py-2.5 rounded-xl text-xs font-bold bg-cocoa text-ivory shrink-0">Hỏi ⚖️</button>
+    </form>
+  </aside>
+
+  <!-- =========================================================
+       MODAL BẢNG ĐIỂM 4 CHẶNG LIÊN HOÀN
+       ========================================================= -->
+  <div id="campaign-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-3 sm:p-4">
+    <div class="vintage-card w-full max-w-2xl max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="p-4 sm:p-5 bg-gradient-to-r from-honeyBg to-creamDeep border-b border-chestnut flex items-center justify-between">
+        <div>
+          <h3 class="font-serif text-xl font-bold text-cocoa">🏆 Bảng Điểm 4 Chặng Liên Hoàn</h3>
+          <p class="text-xs text-sepia">Cộng điểm qua cả 4 chặng để tìm ra vị Vua của The Last Kingdom</p>
+        </div>
+        <button onclick="Campaign.closeModal()" class="px-3 py-1.5 rounded-xl bg-ivory border border-chestnut text-xs font-bold text-cocoa">Đóng ✕</button>
+      </div>
+      <div id="campaign-modal-body" class="p-4 sm:p-5 overflow-y-auto space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL THÔNG BÁO CHUNG & TOAST
+       ========================================================= -->
+  <div id="generic-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-cocoa/45 backdrop-blur-sm p-4">
+    <div class="vintage-card max-w-md w-full p-5 space-y-4">
+      <h3 id="gmodal-title" class="font-serif text-lg font-bold text-cocoa">Thông báo</h3>
+      <div id="gmodal-body" class="text-sm text-sepia leading-relaxed"></div>
+      <div id="gmodal-actions" class="flex items-center justify-end gap-2 pt-1"></div>
+    </div>
+  </div>
+
+  <div id="toast-box" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-xs w-full"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT HOÀN CHỈNH CHO TOÀN BỘ 4 TRÒ CHƠI & TIỆN ÍCH
+       ========================================================= -->
+  <script>
+    /* ============================================================
+       0. TIỆN ÍCH CHUNG: ESCAPE HTML, TOAST, MODAL, QUIZ, ÂM THANH
+       ============================================================ */
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    const Notify = {
+      toast(msg, tone = 'honey') {
+        const box = document.getElementById('toast-box');
+        if (!box) return;
+        const el = document.createElement('div');
+        const tones = {
+          honey: 'bg-honeyBg border-honey text-[#6B4810]',
+          rose: 'bg-roseBg border-rose text-[#853333]',
+          sage: 'bg-sageBg border-sage text-[#2B5229]',
+          powder: 'bg-powderBg border-powder text-[#244B6E]'
+        };
+        el.className = `pointer-events-auto border-2 rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold shadow-vintage transition-all duration-300 translate-y-2 opacity-0 ${tones[tone] || tones.honey}`;
+        el.textContent = msg;
+        box.appendChild(el);
+        requestAnimationFrame(() => el.classList.remove('translate-y-2', 'opacity-0'));
+        setTimeout(() => {
+          el.classList.add('opacity-0', 'translate-y-2');
+          setTimeout(() => el.remove(), 280);
+        }, 3200);
+      },
+
+      modal({ title, html, confirmText = 'Đồng ý', cancelText = null, onConfirm = null }) {
+        const m = document.getElementById('generic-modal');
+        document.getElementById('gmodal-title').textContent = title;
+        document.getElementById('gmodal-body').innerHTML = html;
+        const act = document.getElementById('gmodal-actions');
+        act.innerHTML = '';
+
+        if (cancelText) {
+          const cBtn = document.createElement('button');
+          cBtn.className = 'px-4 py-2 rounded-xl text-xs font-semibold bg-creamDeep border border-chestnut text-cocoa';
+          cBtn.textContent = cancelText;
+          cBtn.onclick = () => this.closeModal();
+          act.appendChild(cBtn);
+        }
+        const oBtn = document.createElement('button');
+        oBtn.className = 'btn-vintage px-4 py-2 rounded-xl text-xs font-bold bg-cocoa text-ivory';
+        oBtn.textContent = confirmText;
+        oBtn.onclick = () => {
+          this.closeModal();
+          if (onConfirm) onConfirm();
+        };
+        act.appendChild(oBtn);
+
+        m.classList.remove('hidden');
+        m.classList.add('flex');
+      },
+
+      closeModal() {
+        const m = document.getElementById('generic-modal');
+        m.classList.add('hidden');
+        m.classList.remove('flex');
+      }
+    };
+
+    const QuizHelper = {
+      check(gameKey, isCorrect, text) {
+        const box = document.getElementById(`quiz-res-${gameKey}`);
+        if (!box) return;
+        box.classList.remove('hidden');
+        box.className = `p-3.5 rounded-xl text-xs sm:text-sm border ${
+          isCorrect ? 'bg-sageBg border-sage text-[#2A5228]' : 'bg-roseBg border-rose text-[#873232]'
+        }`;
+        box.innerHTML = `${isCorrect ? '✅ <strong>Tuyệt vời!</strong>' : '💡 <strong>Lưu ý nhé:</strong>'} ${text}`;
+        if (isCorrect) SoundFX.chime();
+      }
+    };
+
+    const SoundFX = {
+      ctx: null,
+      enabled: true,
+      ttsEnabled: true,
+      ttsRate: 0.96,
+
+      ensure() {
+        if (!this.ctx) {
+          const C = window.AudioContext || window.webkitAudioContext;
+          if (C) this.ctx = new C();
+        }
+        if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        return this.ctx;
+      },
+
+      toggle() {
+        this.enabled = !this.enabled;
+        const btn = document.getElementById('sfx-toggle-btn');
+        if (btn) btn.textContent = this.enabled ? '🔔' : '🔕';
+        Notify.toast(this.enabled ? 'Đã bật hiệu ứng âm thanh' : 'Đã tắt hiệu ứng âm thanh', 'honey');
+      },
+
+      chime() {
+        if (!this.enabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((f, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(f, now + i * 0.08);
+          g.gain.setValueAtTime(0.001, now + i * 0.08);
+          g.gain.linearRampToValueAtTime(0.14, now + i * 0.08 + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.08 + 0.45);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now + i * 0.08); o.stop(now + i * 0.08 + 0.5);
+        });
+      },
+
+      bell() {
+        if (!this.enabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [293.66, 587.33, 880].forEach((f, i) => {
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'triangle';
+          o.frequency.setValueAtTime(f, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.18 / (i + 1), now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 2.2 - i * 0.4);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 2.3);
+        });
+      },
+
+      woodTap() {
+        if (!this.enabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const o = ctx.createOscillator();
+        const g = ctx.createGain();
+        o.type = 'triangle';
+        o.frequency.setValueAtTime(340, now);
+        o.frequency.exponentialRampToValueAtTime(140, now + 0.08);
+        g.gain.setValueAtTime(0.18, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        o.connect(g); g.connect(ctx.destination);
+        o.start(now); o.stop(now + 0.1);
+      },
+
+      dice() {
+        if (!this.enabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        for (let i = 0; i < 6; i++) {
+          const t = ctx.currentTime + i * 0.06;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(280 + Math.random() * 260, t);
+          g.gain.setValueAtTime(0.11, t);
+          g.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(t); o.stop(t + 0.05);
+        }
+      },
+
+      heartbeat() {
+        if (!this.enabled) return;
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const beat = (d, peak) => {
+          const now = ctx.currentTime + d;
+          const o = ctx.createOscillator();
+          const g = ctx.createGain();
+          o.type = 'sine';
+          o.frequency.setValueAtTime(84, now);
+          o.frequency.exponentialRampToValueAtTime(38, now + 0.15);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(peak, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
+          o.connect(g); g.connect(ctx.destination);
+          o.start(now); o.stop(now + 0.22);
+        };
+        beat(0, 0.35);
+        beat(0.2, 0.22);
+      },
+
+      speak(text) {
+        if (!this.ttsEnabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = 'vi-VN';
+          u.rate = this.ttsRate;
+          const voices = window.speechSynthesis.getVoices();
+          const vi = voices.find((v) => v.lang.toLowerCase().includes('vi'));
+          if (vi) u.voice = vi;
+          window.speechSynthesis.speak(u);
+        } catch (e) {}
+      },
+
+      stopSpeak() {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    };
+
+    /* ============================================================
+       1. BỘ ĐIỀU HƯỚNG ỨNG DỤNG (APP ROUTER)
+       ============================================================ */
+    const App = {
+      currentView: 'hub',
+      subModes: { road: 'rules', blood: 'rules', arena: 'rules', throne: 'rules' },
+
+      goTo(viewId, subMode = null) {
+        this.currentView = viewId;
+        document.querySelectorAll('.view-section').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `view-${viewId}`);
+        });
+
+        const activeStyles = {
+          hub: 'bg-cocoa text-ivory shadow-sm',
+          road: 'bg-honey text-cocoa shadow-sm',
+          blood: 'bg-rose text-ivory shadow-sm',
+          arena: 'bg-powder text-ivory shadow-sm',
+          throne: 'bg-sage text-ivory shadow-sm'
+        };
+        document.querySelectorAll('.top-tab-btn').forEach((btn) => {
+          const isAct = btn.dataset.view === viewId;
+          btn.className = `top-tab-btn shrink-0 px-3 py-1.5 rounded-xl text-xs font-bold transition ${
+            isAct ? activeStyles[viewId] : 'text-sepia hover:bg-creamDeep hover:text-cocoa'
+          }`;
+        });
+
+        if (subMode && this.subModes[viewId] !== undefined) {
+          this.setSubMode(viewId, subMode);
+        } else if (this.subModes[viewId] !== undefined) {
+          this.setSubMode(viewId, this.subModes[viewId]);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      },
+
+      setSubMode(gameKey, mode) {
+        this.subModes[gameKey] = mode;
+        const rPanel = document.getElementById(`${gameKey}-panel-rules`);
+        const pPanel = document.getElementById(`${gameKey}-panel-play`);
+        const rTab = document.getElementById(`${gameKey}-tab-rules`);
+        const pTab = document.getElementById(`${gameKey}-tab-play`);
+        if (!rPanel || !pPanel) return;
+
+        rPanel.classList.toggle('hidden', mode !== 'rules');
+        pPanel.classList.toggle('hidden', mode !== 'play');
+
+        const activeBg = {
+          road: 'bg-honey text-cocoa',
+          blood: 'bg-rose text-ivory',
+          arena: 'bg-powder text-ivory',
+          throne: 'bg-sage text-ivory'
+        }[gameKey];
+
+        rTab.className = `px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition ${mode === 'rules' ? activeBg + ' shadow-sm' : 'text-sepia hover:text-cocoa'}`;
+        pTab.className = `px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold transition ${mode === 'play' ? activeBg + ' shadow-sm' : 'text-sepia hover:text-cocoa'}`;
+      }
+    };
+
+    /* ============================================================
+       2. TRÒ 1: THE ROAD TO THE CROWN (BÀN ĐUA XOẮN ỐC + XÚC XẮC + THẺ)
+       ============================================================ */
+    const ROAD_REWARD_CARDS = [
+      { id: 'r1', type: 'action', title: 'Ngựa Chiến Phi Nước Đại', desc: 'Tiến thêm +2 bước ngay lập tức!', steps: 2 },
+      { id: 'r2', type: 'action', title: 'Gió Thuận Buồm Xuôi', desc: 'Tiến thêm +3 bước ngay lập tức!', steps: 3 },
+      { id: 'r3', type: 'action', title: 'Lối Tắt Hoàng Gia', desc: 'Tiến thêm +1 bước và được TUNG THÊM 1 LƯỢT nữa!', steps: 1, extraTurn: true },
+      { id: 'r4', type: 'action', title: 'Đổi Vị Trí Thần Tốc', desc: 'Tự động đổi vị trí với đối thủ đang dẫn đầu (nếu bạn chưa dẫn đầu)!', swapLead: true },
+      { id: 'r5', type: 'action', title: 'Mật Đạo Của Thợ Rèn', desc: 'Tiến thẳng +2 bước an toàn không kích hoạt bẫy.', steps: 2 },
+      { id: 'r6', type: 'action', title: 'Cổ Vũ Toàn Quân', desc: 'Bạn tiến +2 bước, người đang đứng cuối cùng cũng được tiến +1 bước.', steps: 2, helpLast: true },
+      { id: 'r7', type: 'item', title: 'Khiên Chắn Bom', desc: 'Giữ lại: Dùng khi cần để tiến an toàn +1 bước hoặc chặn 1 lần Ô Bom.', boost: 1 },
+      { id: 'r8', type: 'item', title: 'Đôi Ủng Thần Tốc', desc: 'Giữ lại: Kích hoạt để lập tức tiến thêm +2 bước trên bàn đua!', boost: 2 },
+      { id: 'r9', type: 'item', title: 'Xúc Xắc Hoàng Kim', desc: 'Giữ lại: Kích hoạt để cộng ngay +3 bước bứt tốc về Cung Điện!', boost: 3 },
+      { id: 'r10', type: 'item', title: 'Bản Đồ Kho Báu', desc: 'Giữ lại: Dùng để lập tức bốc thêm 1 Thẻ Thưởng miễn phí!', drawReward: true }
+    ];
+
+    const ROAD_PENALTY_CARDS = [
+      { id: 'p1', type: 'action', title: 'Sập Cầu Gỗ', desc: 'Bị tụt lùi -2 bước ngay lập tức!', steps: -2 },
+      { id: 'p2', type: 'action', title: 'Bùn Lầy Biên Giới', desc: 'Tụt lùi -1 bước trên đường đua!', steps: -1 },
+      { id: 'p3', type: 'action', title: 'Cơn Lốc Bất Ngờ', desc: 'Tụt lùi -3 bước (không lùi quá vạch Xuất Phát).', steps: -3 },
+      { id: 'p4', type: 'action', title: 'Cướp Đường Phục Kích', desc: 'Tụt lùi -2 bước, đồng thời người đứng chót được tiến +1 bước!', steps: -2, helpLast: true },
+      { id: 'p5', type: 'action', title: 'Lạc Lối Trong Rừng', desc: 'Tụt lùi -1 bước để tìm lại phương hướng.', steps: -1 },
+      { id: 'p6', type: 'item', title: 'Xiềng Xích Nặng Nề', desc: 'Giữ lại (Lời nguyền): Khi giải trừ sẽ chịu lùi -1 bước và trả lại tập thẻ.', boost: -1 },
+      { id: 'p7', type: 'item', title: 'Mảnh Bom Hẹn Giờ', desc: 'Giữ lại: Khi kích hoạt sẽ lùi -2 bước rồi trả lại tập Thẻ Phạt & trộn đều.', boost: -2 },
+      { id: 'p8', type: 'item', title: 'Gió Ngược Chiều', desc: 'Giữ lại: Khi giải trừ sẽ chịu lùi -1 bước và trả lại tập thẻ.', boost: -1 }
+    ];
+
+    const ROAD_PAWN_COLORS = [
+      { name: 'Hiệp sĩ Đỏ Đất', hex: '#D96B6B' },
+      { name: 'Hiệp sĩ Xanh Lam', hex: '#5D8CB8' },
+      { name: 'Hiệp sĩ Xanh Lá', hex: '#639960' },
+      { name: 'Hiệp sĩ Vàng Mật', hex: '#D49A35' },
+      { name: 'Hiệp sĩ Tím Oải', hex: '#8F73A6' },
+      { name: 'Hiệp sĩ Cam Đào', hex: '#D98455' }
+    ];
+
+    const RoadGame = {
+      mode: 'board', // 'board' | 'companion'
+      playerCount: 4,
+      players: [],
+      turnIdx: 0,
+      tiles: [],
+      rewardDeck: [],
+      penaltyDeck: [],
+      lastRoll: null,
+      lastCard: null,
+      winner: null,
+
+      init() { this.resetGame(false); },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      generateDynamicMap() {
+        const pool = [
+          'gift','gift','gift','gift','gift','gift',
+          'bomb','bomb','bomb','bomb','bomb',
+          'normal','normal','normal','normal','normal','normal','normal','normal','normal','normal','normal','normal'
+        ];
+        this.tiles = ['start', ...this.shuffle(pool), 'palace'];
+      },
+
+      resetGame(keepPlayers = false) {
+        if (!keepPlayers || this.players.length !== this.playerCount) {
+          this.players = Array.from({ length: this.playerCount }, (_, i) => ({
+            id: i,
+            name: ROAD_PAWN_COLORS[i].name,
+            color: ROAD_PAWN_COLORS[i].hex,
+            pos: 0,
+            items: []
+          }));
+        } else {
+          this.players.forEach((p) => { p.pos = 0; p.items = []; });
+        }
+        this.generateDynamicMap();
+        this.rewardDeck = this.shuffle(ROAD_REWARD_CARDS);
+        this.penaltyDeck = this.shuffle(ROAD_PENALTY_CARDS);
+        this.turnIdx = 0;
+        this.lastRoll = null;
+        this.lastCard = null;
+        this.winner = null;
+        this.render();
+      },
+
+      shuffleMapOnly() {
+        this.generateDynamicMap();
+        SoundFX.woodTap();
+        Notify.toast('🗺️ Đã xáo lại vị trí Ô Quà & Ô Bom trên Map Động!', 'honey');
+        this.render();
+      },
+
+      setPlayerCount(n) {
+        this.playerCount = n;
+        this.resetGame(false);
+      },
+
+      rollDice() {
+        if (this.winner !== null) return;
+        SoundFX.dice();
+        const val = Math.floor(Math.random() * 6) + 1;
+        this.lastRoll = val;
+        this.lastCard = null;
+
+        if (this.mode === 'board') {
+          const p = this.players[this.turnIdx];
+          let keepTurn = false;
+          p.pos = Math.min(24, p.pos + val);
+
+          if (p.pos === 24) {
+            this.winner = p;
+            SoundFX.chime();
+            Notify.toast(`👑 ${p.name} đã chạm Cung Điện và giành chiến thắng!`, 'honey');
+          } else {
+            const tileType = this.tiles[p.pos];
+            if (tileType === 'gift') {
+              keepTurn = this.drawCard('reward', this.turnIdx, true);
+            } else if (tileType === 'bomb') {
+              this.drawCard('penalty', this.turnIdx, true);
+            }
+          }
+
+          if (!this.winner && !keepTurn) {
+            this.turnIdx = (this.turnIdx + 1) % this.players.length;
+          } else if (keepTurn && !this.winner) {
+            Notify.toast(`✨ ${p.name} được tung thêm 1 lượt nữa!`, 'sage');
+          }
+        }
+        this.render(true);
+      },
+
+      drawCard(deckType, ownerIdx = null, autoTriggered = false) {
+        const isReward = deckType === 'reward';
+        let deck = isReward ? this.rewardDeck : this.penaltyDeck;
+        if (deck.length === 0) {
+          deck = this.shuffle(isReward ? ROAD_REWARD_CARDS : ROAD_PENALTY_CARDS);
+          if (isReward) this.rewardDeck = deck; else this.penaltyDeck = deck;
+        }
+        const card = deck.shift();
+        const holderIdx = ownerIdx !== null ? ownerIdx : this.turnIdx;
+        const holder = this.players[holderIdx];
+        let extraTurn = false;
+
+        if (!autoTriggered) SoundFX.woodTap();
+
+        if (card.type === 'item' && holder) {
+          holder.items.push({ deck: deckType, card });
+          Notify.toast(`🎒 ${holder.name} cất "${card.title}" vào túi vật phẩm!`, isReward ? 'sage' : 'rose');
+        } else {
+          if (this.mode === 'board' && holder) {
+            if (card.steps) {
+              holder.pos = Math.max(0, Math.min(24, holder.pos + card.steps));
+            }
+            if (card.swapLead) {
+              const leader = [...this.players].sort((a, b) => b.pos - a.pos)[0];
+              if (leader && leader.id !== holder.id) {
+                const tmp = holder.pos;
+                holder.pos = leader.pos;
+                leader.pos = tmp;
+              }
+            }
+            if (card.helpLast) {
+              const lastP = [...this.players].sort((a, b) => a.pos - b.pos)[0];
+              if (lastP && lastP.id !== holder.id) lastP.pos = Math.min(24, lastP.pos + 1);
+            }
+            if (card.extraTurn) extraTurn = true;
+            if (holder.pos === 24) {
+              this.winner = holder;
+              SoundFX.chime();
+            }
+          }
+          // Thẻ hành động dùng xong trả lại tập thẻ & trộn đều ngay
+          deck.push(card);
+          if (isReward) this.rewardDeck = this.shuffle(deck);
+          else this.penaltyDeck = this.shuffle(deck);
+        }
+
+        this.lastCard = { deck: deckType, card, ownerName: holder ? holder.name : 'Người chơi' };
+        if (!autoTriggered) this.render();
+        return extraTurn;
+      },
+
+      useInventoryItem(playerIdx, itemIdx) {
+        const p = this.players[playerIdx];
+        if (!p || !p.items[itemIdx]) return;
+        const [removed] = p.items.splice(itemIdx, 1);
+
+        // Áp dụng tác dụng vật phẩm nếu đang chơi trên bàn đua
+        if (this.mode === 'board' && !this.winner) {
+          if (removed.card.boost) {
+            p.pos = Math.max(0, Math.min(24, p.pos + removed.card.boost));
+            if (p.pos === 24) {
+              this.winner = p;
+              SoundFX.bell();
+            }
+          }
+        }
+
+        // Trả lại tập thẻ tương ứng và trộn đều theo đúng luật chính thức
+        if (removed.deck === 'reward') {
+          this.rewardDeck.push(removed.card);
+          this.rewardDeck = this.shuffle(this.rewardDeck);
+        } else {
+          this.penaltyDeck.push(removed.card);
+          this.penaltyDeck = this.shuffle(this.penaltyDeck);
+        }
+
+        SoundFX.chime();
+        Notify.toast(`✅ ${p.name} đã dùng "${removed.card.title}", trả lại tập thẻ và tự trộn đều!`, 'sage');
+
+        if (removed.card.drawReward) {
+          this.drawCard('reward', playerIdx, false);
+        } else {
+          this.render();
+        }
+      },
+
+      getDiceSVG(val) {
+        const v = val || 6;
+        const coords = {
+          1: [[50, 50]],
+          2: [[28, 28], [72, 72]],
+          3: [[28, 28], [50, 50], [72, 72]],
+          4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+          5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
+          6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
+        };
+        return `
+          <svg viewBox="0 0 100 100" class="w-16 h-16 drop-shadow-sm">
+            <rect x="4" y="4" width="92" height="92" rx="18" fill="#FFFDF9" stroke="#D4A44D" stroke-width="4.5"/>
+            ${coords[v].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="8.5" fill="${v === 1 || v === 6 ? '#C95B5B' : '#3B2F2A'}"/>`).join('')}
+          </svg>
+        `;
+      },
+
+      renderSpiralBoard() {
+        const spiralCoords = [
+          [4,0],[4,1],[4,2],[4,3],[4,4],
+          [3,4],[2,4],[1,4],[0,4],
+          [0,3],[0,2],[0,1],[0,0],
+          [1,0],[2,0],[3,0],
+          [3,1],[3,2],[3,3],
+          [2,3],[1,3],
+          [1,2],[1,1],
+          [2,1],
+          [2,2]
+        ];
+        const grid = Array.from({ length: 5 }, () => Array(5).fill(null));
+        spiralCoords.forEach(([r, c], idx) => { grid[r][c] = idx; });
+
+        return `
+          <div class="grid grid-cols-5 gap-1.5 sm:gap-2">
+            ${grid.flat().map((idx) => {
+              const type = this.tiles[idx];
+              const here = this.players.filter((p) => p.pos === idx);
+              let bg = 'bg-cream border-chestnut';
+              let icon = `<span class="text-[10px] font-bold text-sepia/70">${idx}</span>`;
+              if (type === 'start') {
+                bg = 'bg-honeyBg border-honey';
+                icon = '<span class="text-xs font-bold text-[#855B14]">🚩 BĐ</span>';
+              } else if (type === 'palace') {
+                bg = 'bg-gradient-to-br from-honey to-[#F7D994] border-[#B88326] shadow-md';
+                icon = '<span class="text-lg leading-none">🏰</span><span class="text-[9px] font-bold text-cocoa">ĐÍCH</span>';
+              } else if (type === 'gift') {
+                bg = 'bg-[#E6F5EF] border-mint';
+                icon = '<span class="text-base leading-none">🎁</span>';
+              } else if (type === 'bomb') {
+                bg = 'bg-roseBg border-rose/80';
+                icon = '<span class="text-base leading-none">💣</span>';
+              }
+              return `
+                <div class="relative rounded-xl border-2 ${bg} aspect-square p-1 flex flex-col items-center justify-center">
+                  <span class="absolute top-0.5 left-1 text-[9px] font-semibold text-sepia/60">${idx === 0 || idx === 24 ? '' : idx}</span>
+                  ${icon}
+                  ${here.length > 0 ? `
+                    <div class="flex flex-wrap items-center justify-center gap-0.5 mt-0.5">
+                      ${here.map((p) => `<span title="${esc(p.name)}" class="w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full border-2 border-ivory shadow-sm inline-block" style="background:${p.color}"></span>`).join('')}
+                    </div>
+                  ` : ''}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      },
+
+      render(animateDice = false) {
+        const root = document.getElementById('road-play-root');
+        if (!root) return;
+        const curPlayer = this.players[this.turnIdx] || this.players[0];
+
+        root.innerHTML = `
+          <div class="vintage-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2">
+              <button onclick="RoadGame.mode='board'; RoadGame.render();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${this.mode === 'board' ? 'bg-honey text-cocoa border-[#C99636]' : 'bg-cream text-sepia border-chestnut'}">🗺️ Bàn Đua Mini Tương Tác</button>
+              <button onclick="RoadGame.mode='companion'; RoadGame.render();" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${this.mode === 'companion' ? 'bg-mint text-ivory border-[#5E9684]' : 'bg-cream text-sepia border-chestnut'}">🎲 Chỉ Xúc Xắc & Bộ Thẻ</button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <label class="text-xs font-semibold text-sepia">Số người:</label>
+              <select onchange="RoadGame.setPlayerCount(parseInt(this.value,10))" class="bg-cream border border-chestnutDark rounded-lg px-2 py-1 text-xs font-bold text-cocoa">
+                ${[2,3,4,5,6].map((n) => `<option value="${n}" ${this.playerCount === n ? 'selected' : ''}>${n} người</option>`).join('')}
+              </select>
+              <button onclick="RoadGame.shuffleMapOnly()" class="btn-vintage px-3 py-1.5 rounded-xl text-xs font-bold bg-honeyBg border border-honey text-[#7A5312]">🔀 Xáo Map Động</button>
+              <button onclick="RoadGame.resetGame(true)" class="btn-vintage px-3 py-1.5 rounded-xl text-xs font-semibold bg-creamDeep border border-chestnut text-cocoa">↺ Ván Mới</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+            <div class="${this.mode === 'board' ? 'lg:col-span-7' : 'lg:col-span-5'} vintage-card p-4 sm:p-5 space-y-4">
+              ${this.winner ? `
+                <div class="p-4 rounded-2xl bg-honeyBg border-2 border-honey text-center space-y-2">
+                  <div class="text-3xl">👑</div>
+                  <h4 class="font-serif text-xl font-bold text-cocoa">${esc(this.winner.name)} Đã Chạm Ngai Vàng!</h4>
+                  <button onclick="RoadGame.resetGame(true)" class="btn-vintage px-4 py-2 rounded-xl text-xs font-bold bg-cocoa text-ivory">Chơi lại ngay</button>
+                </div>
+              ` : this.mode === 'board' ? `
+                <div class="flex items-center justify-between gap-2 bg-creamDeep/70 px-3.5 py-2.5 rounded-xl border border-chestnut">
+                  <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-cocoa">
+                    <span class="w-4 h-4 rounded-full border-2 border-ivory shadow-sm" style="background:${curPlayer.color}"></span>
+                    Lượt của: <span>${esc(curPlayer.name)}</span>
+                  </div>
+                  <span class="text-[11px] text-sepia">Ô hiện tại: <strong>${curPlayer.pos}/24</strong></span>
+                </div>
+              ` : ''}
+
+              ${this.mode === 'board' ? this.renderSpiralBoard() : `
+                <div class="p-5 text-center bg-honeyBg/45 rounded-2xl border border-honey space-y-2">
+                  <p class="font-serif font-bold text-lg text-cocoa">Xúc Xắc & Bộ Thẻ Đồng Hành</p>
+                  <p class="text-xs text-sepia">Dùng cùng bàn cờ giấy: tung xúc xắc bên dưới và bốc Thẻ Thưởng / Thẻ Phạt tự trộn bên phải!</p>
+                </div>
+              `}
+
+              <div class="bg-cream border border-chestnut rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                  <div class="${animateDice ? 'animate-dice' : ''}">${this.getDiceSVG(this.lastRoll)}</div>
+                  <div>
+                    <p class="text-xs text-sepia">Kết quả xúc xắc</p>
+                    <p class="font-serif text-xl font-bold text-cocoa">${this.lastRoll ? `Bước ${this.lastRoll} ô!` : 'Sẵn sàng tung'}</p>
+                  </div>
+                </div>
+                <button onclick="RoadGame.rollDice()" ${this.winner ? 'disabled' : ''} class="btn-vintage w-full sm:w-auto px-6 py-3 rounded-xl text-sm font-bold bg-honey text-cocoa shadow-sm ${this.winner ? 'opacity-50' : ''}">🎲 Tung Xúc Xắc</button>
+              </div>
+            </div>
+
+            <div class="${this.mode === 'board' ? 'lg:col-span-5' : 'lg:col-span-7'} space-y-4">
+              <div class="vintage-card p-4 space-y-3">
+                <h4 class="font-serif font-bold text-base text-cocoa">🃏 Bộ Thẻ Thưởng & Thẻ Phạt</h4>
+                <div class="grid grid-cols-2 gap-2.5">
+                  <button onclick="RoadGame.drawCard('reward')" class="btn-vintage p-3.5 rounded-2xl bg-[#E6F5EF] border-2 border-mint text-left space-y-1">
+                    <div class="flex items-center justify-between">
+                      <span class="text-2xl">🎁</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ivory text-[#2E6353]">Còn ${this.rewardDeck.length} lá</span>
+                    </div>
+                    <p class="font-bold text-xs sm:text-sm text-[#234F42]">Bốc Thẻ Thưởng</p>
+                  </button>
+
+                  <button onclick="RoadGame.drawCard('penalty')" class="btn-vintage p-3.5 rounded-2xl bg-roseBg border-2 border-rose text-left space-y-1">
+                    <div class="flex items-center justify-between">
+                      <span class="text-2xl">💣</span>
+                      <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-ivory text-[#8F3A3A]">Còn ${this.penaltyDeck.length} lá</span>
+                    </div>
+                    <p class="font-bold text-xs sm:text-sm text-[#7D2E2E]">Bốc Thẻ Phạt</p>
+                  </button>
+                </div>
+
+                <div class="rounded-2xl p-4 border-2 ${
+                  !this.lastCard ? 'bg-cream border-dashed border-chestnutDark text-center'
+                  : this.lastCard.deck === 'reward' ? 'bg-[#EDF7F3] border-mint' : 'bg-roseBg/80 border-rose'
+                }">
+                  ${!this.lastCard ? `
+                    <p class="text-xs text-sepia italic">Chạm nút trên (hoặc bước vào Ô Quà / Ô Bom) để lật thẻ!</p>
+                  ` : `
+                    <div class="flex items-center justify-between gap-2 mb-1">
+                      <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-ivory text-cocoa border border-chestnut">
+                        ${this.lastCard.card.type === 'item' ? '🎒 Thẻ Vật Phẩm (Giữ lại)' : '⚡ Thẻ Hành Động (Dùng ngay)'}
+                      </span>
+                      <span class="text-[11px] font-semibold text-sepia">${esc(this.lastCard.ownerName)}</span>
+                    </div>
+                    <h5 class="font-serif font-bold text-base text-cocoa">${esc(this.lastCard.card.title)}</h5>
+                    <p class="text-xs text-sepia mt-1 leading-relaxed">${esc(this.lastCard.card.desc)}</p>
+                  `}
+                </div>
+              </div>
+
+              <div class="vintage-card p-4 space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <h4 class="font-serif font-bold text-base text-cocoa">🎒 Túi Vật Phẩm Đang Giữ</h4>
+                  <span class="text-[11px] text-sepia">Dùng xong tự trả & trộn đều</span>
+                </div>
+                <div class="space-y-2 max-h-[260px] overflow-y-auto pr-1">
+                  ${this.players.map((p, pIdx) => `
+                    <div class="p-2.5 rounded-xl bg-cream border border-chestnut space-y-1.5">
+                      <div class="flex items-center justify-between text-xs">
+                        <span class="font-bold text-cocoa flex items-center gap-1.5">
+                          <span class="w-3 h-3 rounded-full inline-block" style="background:${p.color}"></span>
+                          ${esc(p.name)}
+                        </span>
+                        <span class="text-[11px] text-sepia">Ô ${p.pos} • ${p.items.length} vật phẩm</span>
+                      </div>
+                      ${p.items.length === 0
+                        ? '<p class="text-[11px] text-sepia/65 italic">Chưa giữ thẻ vật phẩm nào</p>'
+                        : `<div class="flex flex-wrap gap-1.5">${p.items.map((it, iIdx) => `
+                            <button onclick="RoadGame.useInventoryItem(${pIdx}, ${iIdx})" title="${esc(it.card.desc)}" class="btn-vintage text-[11px] px-2.5 py-1 rounded-lg font-semibold border ${it.deck === 'reward' ? 'bg-[#E6F5EF] border-mint text-[#265446]' : 'bg-roseBg border-rose text-[#823030]'}">
+                              ${it.deck === 'reward' ? '🎁' : '💣'} ${esc(it.card.title)} <span class="underline ml-1">Dùng & Trả</span>
+                            </button>
+                          `).join('')}</div>`
+                      }
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    /* ============================================================
+       3. TRÒ 2: BLOOD BANQUET — QUẢN TRÒ AI TỰ ĐỘNG (4–8 NGƯỜI)
+       ============================================================ */
+    const BLOOD_ROLES = {
+      Assassin: { name: 'Assassin (Ám Sát)', faction: 'Ám Sát', icon: '🗡️', bg: 'bg-roseBg border-rose text-[#8C3333]', desc: 'Thức giấc cùng đồng bọn, thống nhất chọn 01 nạn nhân để tiêu diệt.' },
+      RoyalGuard: { name: 'Royal Guard (Vệ Binh)', faction: 'Hiệp Sĩ', icon: '🛡️', bg: 'bg-honeyBg border-honey text-[#7D5615]', desc: 'Bảo vệ 01 người khỏi bị ám sát trong đêm. KHÔNG tự chọn mình 2 đêm liên tiếp.' },
+      Seer: { name: 'Seer (Nhà Tiên Tri)', faction: 'Hiệp Sĩ', icon: '🔮', bg: 'bg-[#F4EFF8] border-lavender text-[#5E4673]', desc: 'Soi danh tính 01 người chơi bất kỳ để biết thuộc Phe Hiệp Sĩ hay Phe Ám Sát.' },
+      Apothecary: { name: 'Apothecary (Dược Sĩ)', faction: 'Hiệp Sĩ', icon: '🧪', bg: 'bg-sageBg border-sage text-[#2F592E]', desc: 'Sở hữu 02 bình thuốc dùng 1 lần cả ván: 01 bình cứu người và 01 bình đầu độc.' },
+      Knight: { name: 'Knight (Hiệp Sĩ)', faction: 'Hiệp Sĩ', icon: '⚔️', bg: 'bg-powderBg border-powder text-[#295175]', desc: 'Không có năng lực ban đêm. Dùng lập luận và lá phiếu ban ngày để tìm Ám Sát.' }
+    };
+
+    const BLOOD_SETUP = {
+      4: { Assassin: 1, RoyalGuard: 1, Seer: 1, Apothecary: 0, Knight: 1 },
+      5: { Assassin: 1, RoyalGuard: 1, Seer: 1, Apothecary: 1, Knight: 1 },
+      6: { Assassin: 1, RoyalGuard: 1, Seer: 1, Apothecary: 1, Knight: 2 },
+      7: { Assassin: 2, RoyalGuard: 1, Seer: 1, Apothecary: 1, Knight: 2 },
+      8: { Assassin: 2, RoyalGuard: 1, Seer: 1, Apothecary: 1, Knight: 3 }
+    };
+
+    const SHADOW_RIDDLES = [
+      { title: 'Mật Mã Ánh Mắt', desc: 'Quan sát ai là người nói ít nhất nhưng biểu quyết nhanh nhất. Ghi bí mật tên người bạn nghi là Assassin — đoán đúng cuối ván nhận danh hiệu Thám Tử Hồn Ma!' },
+      { title: 'Câu Đố Cổ Ngữ', desc: 'Giải nhanh trong lúc chờ: "Vương quốc nào có thành phố nhưng không có nhà, có rừng nhưng không có cây, có sông nhưng không có nước?" → Đáp án: Bản đồ Vương Quốc!' },
+      { title: 'Mật Lệnh Canh Giờ', desc: 'Bạn đảm nhận vai trò Sứ Giả Thời Gian: khi đồng hồ thảo luận còn 30 giây, hãy gõ bàn 3 tiếng tạo áp lực tâm lý cho người còn sống!' },
+      { title: 'Hồ Sơ Nghi Can', desc: 'Chấm điểm diễn xuất (1–10) cho từng người còn sống và công bố giải "Diễn Viên Xuất Sắc Nhất" khi ván đấu hạ màn!' }
+    ];
+
+    const BloodGame = {
+      s: {
+        screen: 'setup',
+        mode: 'interactive',
+        count: 5,
+        names: ['Minh', 'Lan', 'Huy', 'Trang', 'Đức', 'Vy', 'Long', 'Mai'],
+        dayMinutes: 2.5,
+        autoSec: 12,
+        shadowEnabled: true,
+        nightNum: 1,
+        players: [],
+        revealIdx: 0,
+        revealPeeked: false,
+        nightStep: 0,
+        actions: {},
+        guardLastSelfNight: 0,
+        healLeft: true,
+        poisonLeft: true,
+        morningDeaths: [],
+        autoSteps: [],
+        autoIdx: 0,
+        autoLeft: 0,
+        autoPaused: false,
+        dayLeft: 150,
+        dayPaused: false,
+        voteCounting: false,
+        voteNum: 0,
+        logs: [],
+        winner: null
+      },
+      timer: null,
+
+      init() { this.render(); },
+      clearTimer() { if (this.timer) { clearInterval(this.timer); this.timer = null; } },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      start() {
+        this.clearTimer();
+        SoundFX.stopSpeak();
+        const s = this.s;
+        const dist = BLOOD_SETUP[s.count];
+        const deck = [];
+        Object.entries(dist).forEach(([role, qty]) => { for (let i = 0; i < qty; i++) deck.push(role); });
+        const roles = this.shuffle(deck);
+
+        s.players = Array.from({ length: s.count }, (_, i) => ({
+          id: i + 1,
+          name: (s.names[i] || `Người chơi ${i + 1}`).trim() || `Người chơi ${i + 1}`,
+          role: roles[i],
+          alive: true
+        }));
+        s.nightNum = 1;
+        s.guardLastSelfNight = 0;
+        s.healLeft = dist.Apothecary > 0;
+        s.poisonLeft = dist.Apothecary > 0;
+        s.logs = [`Bắt đầu Yến Tiệc Máu với ${s.count} người chơi.`];
+        s.winner = null;
+
+        SoundFX.bell();
+        if (s.mode === 'auto') {
+          this.startAutoNight();
+        } else {
+          s.revealIdx = 0;
+          s.revealPeeked = false;
+          s.screen = 'reveal';
+          this.render();
+        }
+      },
+
+      startAutoNight() {
+        this.clearTimer();
+        const s = this.s;
+        const p = s.autoSec;
+        const steps = [
+          { icon: '🌙', title: `Đêm thứ ${s.nightNum} buông xuống`, text: 'Màn đêm đã buông xuống Đại Sảnh. Mời tất cả các Hiệp Sĩ nhắm mắt lại.', sec: 5 },
+          { icon: '🛡️', title: 'Royal Guard thức giấc', text: 'Royal Guard mở mắt! Chọn 1 người để bảo vệ đêm nay. Không tự chọn mình 2 đêm liên tiếp.', sec: p },
+          { icon: '😴', title: 'Royal Guard nhắm mắt', text: 'Royal Guard nhắm mắt lại.', sec: 3 },
+          { icon: '🔮', title: 'Seer thức giấc', text: 'Seer mở mắt! Chọn 1 người để soi phe Hiệp Sĩ hay Ám Sát.', sec: p },
+          { icon: '😴', title: 'Seer nhắm mắt', text: 'Seer nhắm mắt lại.', sec: 3 },
+          { icon: '🗡️', title: 'Assassin thức giấc', text: 'Phe Ám Sát mở mắt, nhận diện đồng bọn và thống nhất chọn 1 nạn nhân đêm nay.', sec: p + 2 },
+          { icon: '😴', title: 'Assassin nhắm mắt', text: 'Assassin nhắm mắt lại.', sec: 3 }
+        ];
+        if (s.count >= 5) {
+          steps.push(
+            { icon: '🧪', title: 'Apothecary thức giấc', text: 'Apothecary mở mắt! Quyết định dùng bình cứu người hoặc bình đầu độc đêm nay hay không.', sec: p },
+            { icon: '😴', title: 'Apothecary nhắm mắt', text: 'Apothecary nhắm mắt lại.', sec: 3 }
+          );
+        }
+        steps.push({ icon: '☀️', title: 'Bình minh ló rạng!', text: 'Trời đã sáng! Mời tất cả mở mắt và bắt đầu Pha Ban Ngày thảo luận.', sec: 4 });
+
+        s.autoSteps = steps;
+        s.autoIdx = 0;
+        s.autoPaused = false;
+        s.screen = 'auto_night';
+        this.runAutoStep();
+      },
+
+      runAutoStep() {
+        this.clearTimer();
+        const s = this.s;
+        const st = s.autoSteps[s.autoIdx];
+        if (!st) { SoundFX.bell(); this.startDay(); return; }
+        s.autoLeft = st.sec;
+        if (s.autoIdx === 0 || s.autoIdx === s.autoSteps.length - 1) SoundFX.bell();
+        SoundFX.speak(st.text);
+        this.render();
+
+        this.timer = setInterval(() => {
+          if (s.autoPaused) return;
+          s.autoLeft -= 1;
+          const el = document.getElementById('blood-auto-sec');
+          if (el) el.textContent = `${Math.max(0, s.autoLeft)}s`;
+          if (s.autoLeft <= 0) {
+            s.autoIdx += 1;
+            this.runAutoStep();
+          }
+        }, 1000);
+      },
+
+      startNightInteractive() {
+        this.clearTimer();
+        const s = this.s;
+        s.nightStep = 0;
+        s.actions = { guardId: null, seerId: null, seerRes: null, assassinId: null, heal: false, poisonId: null };
+        s.screen = 'night';
+        SoundFX.bell();
+        this.speakNightStep();
+        this.render();
+      },
+
+      speakNightStep() {
+        const lines = [
+          `Đêm ${this.s.nightNum}. Tất cả nhắm mắt. Mời Royal Guard mở mắt chọn người bảo vệ.`,
+          'Royal Guard nhắm mắt. Mời Seer mở mắt soi danh tính.',
+          'Seer nhắm mắt. Mời Phe Ám Sát mở mắt chọn 1 nạn nhân.',
+          'Phe Ám Sát nhắm mắt. Mời Apothecary mở mắt quyết định dùng thuốc.'
+        ];
+        if (lines[this.s.nightStep]) SoundFX.speak(lines[this.s.nightStep]);
+      },
+
+      confirmGuard() {
+        if (!this.s.actions.guardId) { Notify.toast('Royal Guard hãy chọn 1 người bảo vệ!', 'rose'); return; }
+        this.nextNightStep();
+      },
+
+      confirmAssassin() {
+        if (!this.s.actions.assassinId) { Notify.toast('Phe Ám Sát hãy chọn 1 nạn nhân!', 'rose'); return; }
+        this.nextNightStep();
+      },
+
+      confirmApothecary() {
+        if (this.s.actions.heal) this.s.healLeft = false;
+        if (this.s.actions.poisonId) this.s.poisonLeft = false;
+        this.nextNightStep();
+      },
+
+      nextNightStep() {
+        const s = this.s;
+        s.nightStep += 1;
+        const hasApo = s.players.some((p) => p.role === 'Apothecary');
+        if (s.nightStep === 3 && !hasApo) { this.resolveMorning(); return; }
+        if (s.nightStep > 3) { this.resolveMorning(); return; }
+        this.speakNightStep();
+        this.render();
+      },
+
+      resolveMorning() {
+        this.clearTimer();
+        const s = this.s;
+        const a = s.actions;
+        const guard = s.players.find((p) => p.role === 'RoyalGuard');
+        if (guard && a.guardId === guard.id) s.guardLastSelfNight = s.nightNum;
+
+        const deathIds = [];
+        if (a.assassinId && a.assassinId !== a.guardId && !a.heal) deathIds.push(a.assassinId);
+        if (a.poisonId && !deathIds.includes(a.poisonId)) deathIds.push(a.poisonId);
+
+        const dead = [];
+        deathIds.forEach((id) => {
+          const p = s.players.find((x) => x.id === id);
+          if (p && p.alive) { p.alive = false; dead.push(p); }
+        });
+        s.morningDeaths = dead;
+        s.logs.push(dead.length ? `Đêm ${s.nightNum}: ${dead.map((d) => d.name).join(', ')} thiệt mạng (giữ kín vai trò).` : `Đêm ${s.nightNum}: Đêm bình yên, không ai thiệt mạng.`);
+
+        SoundFX.bell();
+        SoundFX.speak(dead.length ? `Trời sáng! Đêm qua ${dead.map((d) => d.name).join(' và ')} đã thiệt mạng.` : 'Trời sáng! Đêm qua bình yên, không có ai thiệt mạng.');
+
+        if (this.checkWin()) s.screen = 'gameover';
+        else s.screen = 'morning';
+        this.render();
+      },
+
+      startDay() {
+        this.clearTimer();
+        const s = this.s;
+        s.dayLeft = Math.round(s.dayMinutes * 60);
+        s.dayPaused = false;
+        s.voteCounting = false;
+        s.voteNum = 0;
+        s.screen = 'day';
+        this.render();
+
+        this.timer = setInterval(() => {
+          if (s.dayPaused || s.voteCounting) return;
+          s.dayLeft -= 1;
+          const el = document.getElementById('blood-day-clock');
+          if (el) el.textContent = this.fmt(Math.max(0, s.dayLeft));
+          if (s.dayLeft === 30) SoundFX.speak('Còn 30 giây thảo luận cuối cùng!');
+          if (s.dayLeft <= 0) {
+            this.clearTimer();
+            SoundFX.chime();
+            SoundFX.speak('Hết giờ thảo luận! Chuẩn bị đồng thời chỉ tay bỏ phiếu.');
+            this.render();
+          }
+        }, 1000);
+      },
+
+      startVoteCountdown() {
+        this.clearTimer();
+        const s = this.s;
+        s.voteCounting = true;
+        s.voteNum = 1;
+        SoundFX.heartbeat();
+        SoundFX.speak('Chuẩn bị bỏ phiếu! Một...');
+        this.render();
+
+        this.timer = setInterval(() => {
+          s.voteNum += 1;
+          if (s.voteNum === 2) { SoundFX.heartbeat(); SoundFX.speak('Hai...'); this.render(); }
+          else if (s.voteNum === 3) { SoundFX.heartbeat(); SoundFX.speak('Ba! Đồng thời chỉ tay vào người bạn nghi ngờ nhất!'); this.render(); }
+          else {
+            this.clearTimer();
+            s.voteCounting = false;
+            if (s.mode === 'interactive') s.screen = 'vote';
+            this.render();
+          }
+        }, 1300);
+      },
+
+      voteOut(pid) {
+        const s = this.s;
+        if (pid === null) {
+          s.logs.push(`Ngày ${s.nightNum}: Hòa phiếu, không ai bị loại.`);
+          SoundFX.speak('Hòa phiếu, không có ai bị loại hôm nay.');
+        } else {
+          const p = s.players.find((x) => x.id === pid);
+          if (p) {
+            p.alive = false;
+            s.logs.push(`Ngày ${s.nightNum}: ${p.name} bị loại bởi bỏ phiếu (giữ kín vai trò).`);
+            SoundFX.speak(`${p.name} đã rời khỏi Đại Sảnh.`);
+          }
+        }
+        if (this.checkWin()) { SoundFX.bell(); s.screen = 'gameover'; this.render(); return; }
+        s.nightNum += 1;
+        this.startNightInteractive();
+      },
+
+      checkWin() {
+        const s = this.s;
+        const evil = s.players.filter((p) => p.alive && p.role === 'Assassin').length;
+        const good = s.players.filter((p) => p.alive && p.role !== 'Assassin').length;
+        if (evil === 0) {
+          s.winner = 'Hiệp Sĩ';
+          s.logs.push('🏆 Phe Hiệp Sĩ chiến thắng!');
+          SoundFX.speak('Chúc mừng! Phe Hiệp Sĩ đã giành chiến thắng!');
+          return true;
+        }
+        if (evil >= good) {
+          s.winner = 'Ám Sát';
+          s.logs.push('🩸 Phe Ám Sát chiến thắng!');
+          SoundFX.speak('Phe Ám Sát đã áp đảo và giành chiến thắng!');
+          return true;
+        }
+        return false;
+      },
+
+      openShadowRiddle() {
+        const names = this.s.morningDeaths.map((x) => x.name).join(', ') || 'Hiệp sĩ đã rời bàn';
+        const r = SHADOW_RIDDLES[Math.floor(Math.random() * SHADOW_RIDDLES.length)];
+        Notify.modal({
+          title: `🕯️ Hội Đồng Bóng Tối — ${names}`,
+          html: `<div class="p-4 rounded-xl bg-[#F4EFF8] border border-lavender space-y-2"><p class="text-xs font-bold uppercase text-[#5E4673]">${r.title}</p><p class="text-sm text-cocoa">${r.desc}</p></div><p class="text-xs text-sepia mt-2 italic">Giữ bí mật vai trò thật của bạn đến hết ván nhé!</p>`,
+          confirmText: 'Nhận mật lệnh'
+        });
+      },
+
+      fmt(sec) { return `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`; },
+
+      resetConfirm() {
+        Notify.modal({
+          title: 'Quay về thiết lập Blood Banquet?',
+          html: 'Ván hiện tại sẽ kết thúc để bạn bắt đầu ván mới.',
+          cancelText: 'Ở lại',
+          confirmText: 'Về thiết lập',
+          onConfirm: () => { this.clearTimer(); SoundFX.stopSpeak(); this.s.screen = 'setup'; this.render(); }
+        });
+      },
+
+      nextReveal() {
+        if (!this.s.revealPeeked) { Notify.toast('Nhấn giữ thẻ để xem vai trò trước nhé!', 'rose'); return; }
+        if (this.s.revealIdx < this.s.players.length - 1) {
+          this.s.revealIdx += 1;
+          this.s.revealPeeked = false;
+          this.render();
+        } else {
+          this.startNightInteractive();
+        }
+      },
+
+      inspect(pid) {
+        const t = this.s.players.find((x) => x.id === pid);
+        if (!t) return;
+        this.s.actions.seerId = pid;
+        this.s.actions.seerRes = t.role === 'Assassin' ? 'Ám Sát' : 'Hiệp Sĩ';
+        this.render();
+      },
+
+      render() {
+        const root = document.getElementById('blood-play-root');
+        if (!root) return;
+        const s = this.s;
+
+        if (s.screen === 'setup') {
+          const dist = BLOOD_SETUP[s.count];
+          root.innerHTML = `
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+              <div class="lg:col-span-7 space-y-4">
+                <div class="vintage-card p-5 space-y-3">
+                  <div class="flex items-center justify-between flex-wrap gap-2">
+                    <h3 class="font-serif text-lg font-bold text-cocoa">1. Chế độ Quản Trò AI</h3>
+                    <label class="inline-flex items-center gap-2 text-xs font-semibold text-sepia cursor-pointer">
+                      <input type="checkbox" ${SoundFX.ttsEnabled ? 'checked' : ''} onchange="SoundFX.ttsEnabled=this.checked" class="accent-[#E08E8E] w-4 h-4"/>
+                      🎙️ Giọng đọc tiếng Việt
+                    </label>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button onclick="BloodGame.s.mode='interactive'; BloodGame.render();" class="p-3.5 rounded-2xl border-2 text-left transition ${s.mode === 'interactive' ? 'bg-roseBg border-rose' : 'bg-cream border-chestnut'}">
+                      <p class="font-bold text-sm text-cocoa">📱 Chuyền Máy Trọn Gói</p>
+                      <p class="text-xs text-sepia mt-1">Phát vai bí mật trên màn hình, AI gọi đêm/ngày, tự tính sống chết & thắng thua.</p>
+                    </button>
+                    <button onclick="BloodGame.s.mode='auto'; BloodGame.render();" class="p-3.5 rounded-2xl border-2 text-left transition ${s.mode === 'auto' ? 'bg-[#F4EFF8] border-lavender' : 'bg-cream border-chestnut'}">
+                      <p class="font-bold text-sm text-cocoa">🔊 Giọng Nói (Kèm Thẻ Giấy)</p>
+                      <p class="text-xs text-sepia mt-1">Dùng bộ thẻ giấy trong hộp. AI tự động đọc lời gọi từng vai chuẩn trình tự.</p>
+                    </button>
+                  </div>
+                </div>
+
+                <div class="vintage-card p-5 space-y-3.5">
+                  <h3 class="font-serif text-lg font-bold text-cocoa">2. Số người chơi (4 – 8 người)</h3>
+                  <div class="grid grid-cols-5 gap-2">
+                    ${[4,5,6,7,8].map((n) => `
+                      <button onclick="BloodGame.s.count=${n}; BloodGame.render();" class="py-2.5 rounded-xl font-serif font-bold text-base border-2 transition ${s.count === n ? 'bg-rose text-ivory border-[#B85E5E]' : 'bg-cream text-cocoa border-chestnut'}">${n}</button>
+                    `).join('')}
+                  </div>
+                  <div class="grid grid-cols-5 gap-1.5 text-center text-[11px] bg-cream p-2.5 rounded-xl border border-chestnut">
+                    <div><div class="font-bold text-[#943B3B]">${dist.Assassin}</div>Assassin</div>
+                    <div><div class="font-bold text-[#855B14]">${dist.RoyalGuard}</div>Guard</div>
+                    <div><div class="font-bold text-[#614778]">${dist.Seer}</div>Seer</div>
+                    <div class="${dist.Apothecary === 0 ? 'opacity-40' : ''}"><div class="font-bold text-[#325E30]">${dist.Apothecary}</div>Apoth.</div>
+                    <div><div class="font-bold text-[#2E587D]">${dist.Knight}</div>Knight</div>
+                  </div>
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="bg-cream p-3 rounded-xl border border-chestnut">
+                      <label class="font-semibold text-cocoa block mb-1">Thảo luận Ban Ngày:</label>
+                      <select onchange="BloodGame.s.dayMinutes=parseFloat(this.value)" class="w-full bg-ivory border border-chestnutDark rounded-lg px-2 py-1.5 font-semibold text-cocoa">
+                        <option value="2" ${s.dayMinutes===2?'selected':''}>2 phút</option>
+                        <option value="2.5" ${s.dayMinutes===2.5?'selected':''}>2 phút 30 giây</option>
+                        <option value="3" ${s.dayMinutes===3?'selected':''}>3 phút</option>
+                      </select>
+                    </div>
+                    <label class="bg-cream p-3 rounded-xl border border-chestnut flex items-center justify-between gap-2 cursor-pointer">
+                      <span><strong class="text-cocoa block">🕯️ Hội Đồng Bóng Tối</strong><span class="text-sepia text-[11px]">Câu đố cho người bị loại sớm</span></span>
+                      <input type="checkbox" ${s.shadowEnabled?'checked':''} onchange="BloodGame.s.shadowEnabled=this.checked" class="w-4 h-4 accent-[#A690B8]"/>
+                    </label>
+                  </div>
+                </div>
+              </div>
+
+              <div class="lg:col-span-5 vintage-card p-5 flex flex-col justify-between space-y-4">
+                <div class="space-y-2.5">
+                  <h3 class="font-serif text-lg font-bold text-cocoa">3. Tên các Hiệp Sĩ</h3>
+                  <div class="space-y-2 max-h-[290px] overflow-y-auto pr-1">
+                    ${Array.from({ length: s.count }, (_, i) => `
+                      <div class="flex items-center gap-2">
+                        <span class="w-5 text-xs font-bold text-sepia text-right">${i + 1}.</span>
+                        <input type="text" value="${esc(s.names[i])}" oninput="BloodGame.s.names[${i}]=this.value" class="flex-1 bg-cream border border-chestnutDark rounded-xl px-3 py-1.5 text-sm text-cocoa focus:outline-none focus:border-rose"/>
+                      </div>
+                    `).join('')}
+                  </div>
+                </div>
+                <button onclick="BloodGame.start()" class="btn-vintage w-full py-3.5 rounded-2xl text-sm font-bold bg-rose text-ivory shadow-vintageSm">🩸 Bắt Đầu Yến Tiệc Máu</button>
+              </div>
+            </div>
+          `;
+        } else if (s.screen === 'reveal') {
+          const p = s.players[s.revealIdx];
+          const meta = BLOOD_ROLES[p.role];
+          root.innerHTML = `
+            <div class="vintage-card p-6 max-w-lg mx-auto text-center space-y-4">
+              <div class="flex justify-between text-xs text-sepia"><span>🃏 PHÁT THẺ BÍ MẬT</span><span>${s.revealIdx + 1}/${s.players.length}</span></div>
+              <div>
+                <p class="text-xs font-semibold text-sepia">Chuyền điện thoại cho:</p>
+                <h3 class="font-serif text-2xl font-bold text-cocoa">${esc(p.name)}</h3>
+              </div>
+
+              <div id="blood-peek" class="peek-zone cursor-pointer rounded-2xl p-6 min-h-[205px] flex flex-col items-center justify-center border-2 border-dashed border-rose bg-roseBg/40">
+                <div id="blood-peek-hide" class="space-y-1.5 pointer-events-none">
+                  <div class="text-4xl">👁️</div>
+                  <p class="font-serif font-bold text-cocoa">NHẤN & GIỮ ĐỂ XEM VAI TRÒ</p>
+                  <p class="text-xs text-sepia">Thả tay ra thẻ sẽ lập tức ẩn đi</p>
+                </div>
+                <div id="blood-peek-show" class="hidden space-y-2 pointer-events-none">
+                  <div class="text-4xl">${meta.icon}</div>
+                  <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold border ${meta.bg}">Phe ${meta.faction}</span>
+                  <h4 class="font-serif text-xl font-bold text-cocoa">${meta.name}</h4>
+                  <p class="text-xs text-sepia max-w-xs mx-auto">${meta.desc}</p>
+                </div>
+              </div>
+
+              <div class="flex gap-2">
+                <button onclick="BloodGame.resetConfirm()" class="px-4 py-3 rounded-xl text-xs font-semibold bg-creamDeep border border-chestnut text-cocoa">Hủy</button>
+                <button id="blood-reveal-next" onclick="BloodGame.nextReveal()" class="btn-vintage flex-1 py-3 rounded-xl text-xs sm:text-sm font-bold bg-rose text-ivory ${s.revealPeeked ? '' : 'opacity-50'}">
+                  ${s.revealIdx < s.players.length - 1 ? 'Đã nhớ vai — Chuyền tiếp ➔' : 'Vào Đêm 1 🌙'}
+                </button>
+              </div>
+            </div>
+          `;
+          const card = document.getElementById('blood-peek');
+          const hView = document.getElementById('blood-peek-hide');
+          const sView = document.getElementById('blood-peek-show');
+          const nBtn = document.getElementById('blood-reveal-next');
+          const show = (e) => { e.preventDefault(); s.revealPeeked = true; hView.classList.add('hidden'); sView.classList.remove('hidden'); nBtn.classList.remove('opacity-50'); };
+          const hide = () => { hView.classList.remove('hidden'); sView.classList.add('hidden'); };
+          card.addEventListener('pointerdown', show);
+          card.addEventListener('pointerup', hide);
+          card.addEventListener('pointerleave', hide);
+          card.addEventListener('pointercancel', hide);
+        } else if (s.screen === 'night') {
+          const order = ['RoyalGuard', 'Seer', 'Assassin', 'Apothecary'];
+          const rKey = order[s.nightStep];
+          const meta = BLOOD_ROLES[rKey];
+          const alive = s.players.filter((p) => p.alive);
+          const holders = alive.filter((p) => p.role === rKey);
+
+          let inner = '';
+          if (holders.length === 0) {
+            inner = `<p class="text-sm text-sepia bg-cream p-4 rounded-xl border border-chestnut">Vai trò này đã rời bàn chơi. Chờ vài giây để giữ bí mật rồi bấm Tiếp tục.</p>
+              <button onclick="BloodGame.nextNightStep()" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-cocoa text-ivory">Bước tiếp theo ➔</button>`;
+          } else if (rKey === 'RoyalGuard') {
+            const g = holders[0];
+            const noSelf = s.guardLastSelfNight === s.nightNum - 1 && s.nightNum > 1;
+            inner = `
+              <p class="text-xs sm:text-sm text-cocoa">Mời <strong>${esc(g.name)}</strong> chọn 1 người bảo vệ đêm nay:</p>
+              ${noSelf ? '<p class="text-xs font-semibold text-[#8F3A3A] bg-roseBg p-2 rounded-lg border border-rose/50">⚠️ Đêm trước đã tự cứu mình → Đêm nay KHÔNG được chọn bản thân!</p>' : ''}
+              <div class="grid grid-cols-2 gap-2">
+                ${alive.map((p) => {
+                  const locked = noSelf && p.id === g.id;
+                  const sel = s.actions.guardId === p.id;
+                  return `<button ${locked ? 'disabled' : `onclick="BloodGame.s.actions.guardId=${p.id}; BloodGame.render();"`} class="p-3 rounded-xl border-2 text-left text-xs font-bold transition ${locked ? 'opacity-40 bg-cream border-chestnut' : sel ? 'bg-honeyBg border-honey text-cocoa' : 'bg-cream border-chestnut text-cocoa'}">${esc(p.name)} ${p.id === g.id ? '(Bạn)' : ''}</button>`;
+                }).join('')}
+              </div>
+              <button onclick="BloodGame.confirmGuard()" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-cocoa text-ivory">Xác nhận & Nhắm mắt ➔</button>
+            `;
+          } else if (rKey === 'Seer') {
+            const seer = holders[0];
+            if (s.actions.seerRes) {
+              const t = s.players.find((x) => x.id === s.actions.seerId);
+              const evil = s.actions.seerRes === 'Ám Sát';
+              inner = `
+                <div class="p-4 rounded-2xl border-2 ${evil ? 'bg-roseBg border-rose text-[#8C3333]' : 'bg-sageBg border-sage text-[#2F592E]'} space-y-1">
+                  <p class="text-xs">Danh tính của <strong>${esc(t.name)}</strong>:</p>
+                  <p class="font-serif text-2xl font-bold">${evil ? '🩸 PHE ÁM SÁT' : '🛡️ PHE HIỆP SĨ'}</p>
+                </div>
+                <button onclick="BloodGame.nextNightStep()" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-cocoa text-ivory">Đã nhớ — Ẩn kết quả ➔</button>
+              `;
+            } else {
+              inner = `
+                <p class="text-xs sm:text-sm text-cocoa">Mời <strong>${esc(seer.name)}</strong> chọn 1 người để soi phe:</p>
+                <div class="grid grid-cols-2 gap-2">
+                  ${alive.filter((p) => p.id !== seer.id).map((p) => `
+                    <button onclick="BloodGame.inspect(${p.id})" class="p-3 rounded-xl border-2 bg-[#F4EFF8] border-lavender/70 hover:border-lavender text-left text-xs font-bold text-cocoa">🔮 ${esc(p.name)}</button>
+                  `).join('')}
+                </div>
+              `;
+            }
+          } else if (rKey === 'Assassin') {
+            inner = `
+              <p class="text-xs sm:text-sm text-cocoa">Phe Ám Sát (<strong>${holders.map((h) => esc(h.name)).join(' & ')}</strong>) chọn 1 mục tiêu:</p>
+              <div class="grid grid-cols-2 gap-2">
+                ${alive.map((p) => `
+                  <button onclick="BloodGame.s.actions.assassinId=${p.id}; BloodGame.render();" class="p-3 rounded-xl border-2 text-left text-xs font-bold transition ${s.actions.assassinId === p.id ? 'bg-rose text-ivory border-[#A64848]' : 'bg-cream border-chestnut text-cocoa'}">${esc(p.name)} ${p.role === 'Assassin' ? '🗡️' : ''}</button>
+                `).join('')}
+              </div>
+              <button onclick="BloodGame.confirmAssassin()" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-rose text-ivory">Xác nhận mục tiêu ➔</button>
+            `;
+          } else if (rKey === 'Apothecary') {
+            const apo = holders[0];
+            const vic = s.players.find((x) => x.id === s.actions.assassinId);
+            inner = `
+              <p class="text-xs sm:text-sm text-cocoa">Mời <strong>${esc(apo.name)}</strong> quyết định dùng 2 bình thuốc:</p>
+              <div class="p-3.5 rounded-xl bg-sageBg/70 border border-sage text-left space-y-2 text-xs">
+                <p class="font-bold text-[#2F592E]">💚 Bình Cứu Người (${s.healLeft ? 'Còn 1 lần' : 'Đã dùng'})</p>
+                <p class="text-cocoa">Nạn nhân bị Ám Sát đêm nay: <strong>${vic ? esc(vic.name) : 'Không có'}</strong></p>
+                ${s.healLeft && vic ? `<button onclick="BloodGame.s.actions.heal=!BloodGame.s.actions.heal; BloodGame.render();" class="w-full py-2 rounded-lg font-bold border ${s.actions.heal ? 'bg-sage text-ivory border-[#5A8558]' : 'bg-ivory text-cocoa border-sage'}">${s.actions.heal ? '✓ SẼ DÙNG BÌNH CỨU' : 'Dùng bình cứu người này'}</button>` : ''}
+              </div>
+              <div class="p-3.5 rounded-xl bg-[#F4EFF8] border border-lavender text-left space-y-2 text-xs">
+                <p class="font-bold text-[#5E4673]">☠️ Bình Đầu Độc (${s.poisonLeft ? 'Còn 1 lần' : 'Đã dùng'})</p>
+                ${s.poisonLeft ? `
+                  <select onchange="BloodGame.s.actions.poisonId=this.value?parseInt(this.value,10):null" class="w-full bg-ivory border border-lavender rounded-lg px-2.5 py-2 font-semibold text-cocoa">
+                    <option value="">-- Không dùng bình độc --</option>
+                    ${alive.filter((p) => p.id !== apo.id).map((p) => `<option value="${p.id}" ${s.actions.poisonId === p.id ? 'selected' : ''}>Đầu độc: ${esc(p.name)}</option>`).join('')}
+                  </select>
+                ` : '<p class="text-sepia italic">Đã dùng ở đêm trước.</p>'}
+              </div>
+              <button onclick="BloodGame.confirmApothecary()" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-cocoa text-ivory">Hoàn tất Đêm ${s.nightNum} ☀️</button>
+            `;
+          }
+
+          root.innerHTML = `
+            <div class="vintage-card p-5 max-w-lg mx-auto text-center space-y-4 bg-gradient-to-b from-ivory to-[#F4EFF8] border-lavender">
+              <div class="flex justify-between text-[11px] font-semibold text-sepia"><span>🌙 ĐÊM ${s.nightNum}</span><span>Guard → Seer → Assassin → Apothecary</span></div>
+              <div class="text-4xl">${meta.icon}</div>
+              <h3 class="font-serif text-xl font-bold text-cocoa">${meta.name}</h3>
+              ${inner}
+            </div>
+          `;
+        } else if (s.screen === 'auto_night') {
+          const st = s.autoSteps[s.autoIdx] || s.autoSteps[0];
+          root.innerHTML = `
+            <div class="vintage-card p-6 max-w-xl mx-auto text-center space-y-5 bg-gradient-to-b from-ivory to-[#F4EFF8] border-lavender">
+              <div class="flex justify-between text-xs text-sepia"><span>🌙 QUẢN TRÒ GIỌNG NÓI • ĐÊM ${s.nightNum}</span><span>Bước ${s.autoIdx + 1}/${s.autoSteps.length}</span></div>
+              <div class="text-5xl">${st.icon}</div>
+              <h3 class="font-serif text-2xl font-bold text-cocoa">${st.title}</h3>
+              <p class="text-sm sm:text-base text-cocoa bg-ivory border border-chestnut rounded-2xl p-4 font-medium">“${st.text}”</p>
+              <div id="blood-auto-sec" class="inline-flex w-20 h-20 rounded-full border-4 border-lavender bg-ivory items-center justify-center font-serif text-2xl font-bold text-[#5E4673]">${s.autoLeft}s</div>
+              <div class="flex flex-wrap justify-center gap-2">
+                <button onclick="BloodGame.s.autoPaused=!BloodGame.s.autoPaused; BloodGame.render();" class="px-4 py-2 rounded-xl text-xs font-bold bg-creamDeep border border-chestnut text-cocoa">${s.autoPaused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}</button>
+                <button onclick="SoundFX.speak(BloodGame.s.autoSteps[BloodGame.s.autoIdx].text)" class="px-4 py-2 rounded-xl text-xs font-bold bg-ivory border border-chestnut text-cocoa">🔊 Đọc lại</button>
+                <button onclick="BloodGame.s.autoIdx+=1; BloodGame.runAutoStep();" class="btn-vintage px-4 py-2 rounded-xl text-xs font-bold bg-lavender text-ivory">Bước tiếp ⏭</button>
+                <button onclick="BloodGame.resetConfirm()" class="px-3 py-2 text-xs text-sepia">Thoát</button>
+              </div>
+            </div>
+          `;
+        } else if (s.screen === 'morning') {
+          const d = s.morningDeaths;
+          root.innerHTML = `
+            <div class="vintage-card p-6 max-w-lg mx-auto text-center space-y-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-honeyBg text-[#7A5312]">☀️ BÌNH MINH NGÀY ${s.nightNum}</span>
+              <h3 class="font-serif text-2xl font-bold text-cocoa">${d.length === 0 ? 'Một Đêm Bình Yên!' : 'Có Nạn Nhân Trong Đêm!'}</h3>
+              ${d.length === 0 ? `
+                <div class="p-4 rounded-xl bg-sageBg border border-sage text-sm text-[#2F592E]">🛡️ Không ai thiệt mạng đêm qua!</div>
+              ` : `
+                <div class="p-4 rounded-xl bg-roseBg border border-rose space-y-2.5">
+                  <p class="text-xs text-[#8C3333] font-semibold">Rời bàn chơi (Vai trò giữ bí mật):</p>
+                  <div class="flex flex-wrap justify-center gap-2">${d.map((p) => `<span class="px-3.5 py-1.5 rounded-xl bg-ivory border border-rose font-bold text-sm text-[#8C3333]">💀 ${esc(p.name)}</span>`).join('')}</div>
+                  ${s.shadowEnabled ? `<button onclick="BloodGame.openShadowRiddle()" class="btn-vintage px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F4EFF8] border border-lavender text-[#5E4673]">🕯️ Rút thẻ Hội Đồng Bóng Tối</button>` : ''}
+                </div>
+              `}
+              <button onclick="BloodGame.startDay()" class="btn-vintage w-full py-3.5 rounded-xl text-sm font-bold bg-cocoa text-ivory">🗣️ Bắt Đầu Thảo Luận (${s.dayMinutes} phút)</button>
+            </div>
+          `;
+        } else if (s.screen === 'day') {
+          root.innerHTML = `
+            <div class="vintage-card p-6 max-w-xl mx-auto text-center space-y-5">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-honeyBg text-[#7A5312]">☀️ PHA BAN NGÀY • NGÀY ${s.nightNum}</span>
+              ${s.voteCounting ? `
+                <div class="py-6 rounded-2xl bg-roseBg border-2 border-rose space-y-2">
+                  <p class="text-xs font-bold uppercase text-[#8C3333]">ĐỒNG THỜI CHỈ TAY BỎ PHIẾU!</p>
+                  <div class="font-serif text-7xl font-bold text-[#9E3535] animate-bounce">${s.voteNum}</div>
+                </div>
+              ` : `
+                <h3 class="font-serif text-2xl font-bold text-cocoa">Thảo Luận Tìm Kẻ Ám Sát</h3>
+                <div id="blood-day-clock" class="font-serif text-6xl font-bold ${s.dayLeft <= 30 ? 'text-[#B83B3B]' : 'text-cocoa'}">${this.fmt(Math.max(0, s.dayLeft))}</div>
+                <div class="flex flex-wrap justify-center gap-2">
+                  <button onclick="BloodGame.s.dayPaused=!BloodGame.s.dayPaused; BloodGame.render();" class="px-4 py-2 rounded-xl text-xs font-bold bg-creamDeep border border-chestnut text-cocoa">${s.dayPaused ? '▶ Tiếp tục' : '⏸ Tạm dừng'}</button>
+                  <button onclick="BloodGame.s.dayLeft+=30; BloodGame.render();" class="px-4 py-2 rounded-xl text-xs font-bold bg-ivory border border-chestnut text-cocoa">+30 giây</button>
+                  <button onclick="BloodGame.startVoteCountdown()" class="btn-vintage px-5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-rose text-ivory">👉 Đếm 1–2–3 Bỏ Phiếu</button>
+                </div>
+              `}
+              ${s.mode === 'auto' && !s.voteCounting ? `
+                <div class="pt-3 border-t border-chestnut flex justify-center gap-2">
+                  <button onclick="BloodGame.s.nightNum+=1; BloodGame.startAutoNight();" class="btn-vintage px-5 py-2.5 rounded-xl text-xs font-bold bg-cocoa text-ivory">🌙 Vào Đêm ${s.nightNum + 1}</button>
+                  <button onclick="BloodGame.resetConfirm()" class="px-4 py-2.5 rounded-xl text-xs bg-creamDeep text-sepia">Kết thúc</button>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        } else if (s.screen === 'vote') {
+          const alive = s.players.filter((p) => p.alive);
+          root.innerHTML = `
+            <div class="vintage-card p-6 max-w-lg mx-auto text-center space-y-4">
+              <h3 class="font-serif text-2xl font-bold text-cocoa">⚖️ Kết Quả Bỏ Phiếu Ngày ${s.nightNum}</h3>
+              <p class="text-xs text-sepia">Chạm vào người nhận nhiều phiếu nhất để loại khỏi ván (vai trò giữ bí mật):</p>
+              <div class="grid grid-cols-2 gap-2.5">
+                ${alive.map((p) => `<button onclick="BloodGame.voteOut(${p.id})" class="btn-vintage p-3 rounded-xl bg-roseBg/70 border border-rose text-left text-xs font-bold text-[#853232]">👉 Loại ${esc(p.name)}</button>`).join('')}
+              </div>
+              <button onclick="BloodGame.voteOut(null)" class="w-full py-2.5 rounded-xl text-xs font-semibold bg-creamDeep border border-chestnut text-cocoa">🤝 Hòa phiếu — Vào Đêm ${s.nightNum + 1}</button>
+            </div>
+          `;
+        } else if (s.screen === 'gameover') {
+          const goodWin = s.winner === 'Hiệp Sĩ';
+          root.innerHTML = `
+            <div class="vintage-card p-6 max-w-2xl mx-auto space-y-5 ${goodWin ? 'bg-sageBg/40 border-sage' : 'bg-roseBg/50 border-rose'}">
+              <div class="text-center space-y-1">
+                <div class="text-5xl">${goodWin ? '🏆' : '🩸'}</div>
+                <h3 class="font-serif text-3xl font-bold text-cocoa">PHE ${s.winner.toUpperCase()} CHIẾN THẮNG!</h3>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                ${s.players.map((p) => {
+                  const m = BLOOD_ROLES[p.role];
+                  return `<div class="p-3 rounded-xl bg-ivory border border-chestnut flex items-center justify-between">
+                    <div class="flex items-center gap-2"><span class="text-xl">${m.icon}</span><div><div class="text-xs font-bold text-cocoa">${esc(p.name)}</div><div class="text-[11px] text-sepia">${m.name}</div></div></div>
+                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full ${p.alive ? 'bg-sageBg text-[#2F592E]' : 'bg-roseBg text-[#8C3333]'}">${p.alive ? 'Sống' : 'Đã loại'}</span>
+                  </div>`;
+                }).join('')}
+              </div>
+              <div class="p-3.5 rounded-xl bg-ivory border border-chestnut text-xs text-sepia space-y-1">
+                <p class="font-bold text-cocoa">📜 Biên niên sử ván đấu:</p>
+                ${s.logs.map((l) => `<div>• ${esc(l)}</div>`).join('')}
+              </div>
+              <button onclick="BloodGame.s.screen='setup'; BloodGame.render();" class="btn-vintage w-full py-3 rounded-xl text-sm font-bold bg-cocoa text-ivory">🔄 Chơi Ván Mới</button>
+            </div>
+          `;
+        }
+      }
+    };
+
+    /* ============================================================
+       4. TRÒ 3: KNIGHTS' ARENA — CỜ GÁNH 5×5 CHƠI THẬT + BOT + DEMO
+       ============================================================ */
+    const ArenaGame = {
+      demoType: 'ganh',
+      demoStep: 0,
+      board: [],
+      turn: 1,
+      vsBot: false,
+      selected: null,
+      validTargets: [],
+      flippedCells: [],
+      lastMoveTo: null,
+      history: [],
+      lastBanner: 'Chọn một quân Xanh Dương Phấn ở mép dưới để khai cuộc!',
+      winner: null,
+
+      init() {
+        this.renderDemo();
+        this.resetGame();
+      },
+
+      isValidEdge(r1, c1, r2, c2) {
+        const dr = Math.abs(r1 - r2), dc = Math.abs(c1 - c2);
+        if ((dr === 0 && dc === 0) || dr > 1 || dc > 1) return false;
+        if (dr === 1 && dc === 1) return (r1 + c1) % 2 === 0;
+        return true;
+      },
+
+      getNeighbors(r, c) {
+        const res = [];
+        for (let dr = -1; dr <= 1; dr++) {
+          for (let dc = -1; dc <= 1; dc++) {
+            const nr = r + dr, nc = c + dc;
+            if (nr >= 0 && nr < 5 && nc >= 0 && nc < 5 && this.isValidEdge(r, c, nr, nc)) {
+              res.push([nr, nc]);
+            }
+          }
+        }
+        return res;
+      },
+
+      resetGame() {
+        this.board = Array.from({ length: 5 }, () => Array(5).fill(0));
+        [[0,0],[0,1],[0,2],[0,3],[0,4],[1,0],[1,4],[2,0]].forEach(([r, c]) => { this.board[r][c] = 2; });
+        [[4,0],[4,1],[4,2],[4,3],[4,4],[3,0],[3,4],[2,4]].forEach(([r, c]) => { this.board[r][c] = 1; });
+        this.turn = 1;
+        this.selected = null;
+        this.validTargets = [];
+        this.flippedCells = [];
+        this.lastMoveTo = null;
+        this.history = [];
+        this.winner = null;
+        this.lastBanner = 'Mời Phe Xanh Dương Phấn đi nước đầu tiên!';
+        this.renderBoard();
+      },
+
+      cloneBoard(b) { return b.map((row) => [...row]); },
+
+      simulateMove(boardIn, fr, fc, tr, tc, player) {
+        const b = this.cloneBoard(boardIn);
+        const opp = player === 1 ? 2 : 1;
+        b[tr][tc] = player;
+        b[fr][fc] = 0;
+
+        const flipped = [];
+        let ganhCount = 0, vayCount = 0;
+
+        // 1. GÁNH (FLANKING)
+        [[0,1],[1,0],[1,1],[1,-1]].forEach(([dr, dc]) => {
+          if (dr !== 0 && dc !== 0 && (tr + tc) % 2 !== 0) return;
+          const r1 = tr - dr, c1 = tc - dc, r2 = tr + dr, c2 = tc + dc;
+          if (r1 >= 0 && r1 < 5 && c1 >= 0 && c1 < 5 && r2 >= 0 && r2 < 5 && c2 >= 0 && c2 < 5) {
+            if (b[r1][c1] === opp && b[r2][c2] === opp) {
+              b[r1][c1] = player; b[r2][c2] = player;
+              flipped.push(`${r1},${c1}`, `${r2},${c2}`);
+              ganhCount += 2;
+            }
+          }
+        });
+
+        // 2. VÂY (ENCIRCLEMENT) bằng BFS
+        const visited = Array.from({ length: 5 }, () => Array(5).fill(false));
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (b[r][c] === opp && !visited[r][c]) {
+              const queue = [[r, c]], comp = [];
+              let hasLiberty = false;
+              visited[r][c] = true;
+              while (queue.length > 0) {
+                const [cr, cc] = queue.shift();
+                comp.push([cr, cc]);
+                for (const [nr, nc] of this.getNeighbors(cr, cc)) {
+                  if (b[nr][nc] === 0) hasLiberty = true;
+                  else if (b[nr][nc] === opp && !visited[nr][nc]) {
+                    visited[nr][nc] = true;
+                    queue.push([nr, nc]);
+                  }
+                }
+              }
+              if (!hasLiberty) {
+                comp.forEach(([cr, cc]) => {
+                  b[cr][cc] = player;
+                  flipped.push(`${cr},${cc}`);
+                  vayCount += 1;
+                });
+              }
+            }
+          }
+        }
+        return { board: b, flipped, ganhCount, vayCount };
+      },
+
+      getAllMoves(boardIn, player) {
+        const moves = [];
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            if (boardIn[r][c] === player) {
+              for (const [nr, nc] of this.getNeighbors(r, c)) {
+                if (boardIn[nr][nc] === 0) moves.push({ fr: r, fc: c, tr: nr, tc: nc });
+              }
+            }
+          }
+        }
+        return moves;
+      },
+
+      handleCellClick(r, c) {
+        if (this.winner || (this.vsBot && this.turn === 2)) return;
+        if (this.board[r][c] === this.turn) {
+          this.selected = { r, c };
+          this.validTargets = this.getNeighbors(r, c).filter(([nr, nc]) => this.board[nr][nc] === 0);
+          SoundFX.woodTap();
+          this.renderBoard();
+          return;
+        }
+        if (this.selected && this.validTargets.some(([vr, vc]) => vr === r && vc === c)) {
+          this.executeMove(this.selected.r, this.selected.c, r, c);
+        }
+      },
+
+      executeMove(fr, fc, tr, tc) {
+        this.history.push({ board: this.cloneBoard(this.board), turn: this.turn, banner: this.lastBanner });
+        const actor = this.turn;
+        const actorName = actor === 1 ? 'Phe Xanh Dương Phấn' : (this.vsBot ? 'Bot Cam Đào' : 'Phe Cam Đào');
+        const res = this.simulateMove(this.board, fr, fc, tr, tc, actor);
+
+        this.board = res.board;
+        this.flippedCells = res.flipped;
+        this.lastMoveTo = `${tr},${tc}`;
+        this.selected = null;
+        this.validTargets = [];
+
+        if (res.ganhCount > 0 && res.vayCount > 0) {
+          this.lastBanner = `🔥 ${actorName} tung liên hoàn GÁNH (+${res.ganhCount}) & VÂY (+${res.vayCount}) quân!`;
+          SoundFX.chime();
+        } else if (res.ganhCount > 0) {
+          this.lastBanner = `⚔️ ${actorName} GÁNH thành công +${res.ganhCount} quân địch!`;
+          SoundFX.chime();
+        } else if (res.vayCount > 0) {
+          this.lastBanner = `🛡️ ${actorName} VÂY chẹt thành công +${res.vayCount} quân địch!`;
+          SoundFX.chime();
+        } else {
+          this.lastBanner = `${actorName} vừa di chuyển quân.`;
+          SoundFX.woodTap();
+        }
+
+        const counts = this.countPieces();
+        const nextTurn = actor === 1 ? 2 : 1;
+        const nextMoves = this.getAllMoves(this.board, nextTurn);
+
+        if (counts.p1 === 16 || counts.p2 === 0) {
+          this.winner = 1; this.lastBanner = '🏆 Phe Xanh Dương Phấn đồng hóa toàn bộ sa bàn!'; SoundFX.bell();
+        } else if (counts.p2 === 16 || counts.p1 === 0) {
+          this.winner = 2; this.lastBanner = '🏆 Phe Cam Đào đồng hóa toàn bộ sa bàn!'; SoundFX.bell();
+        } else if (nextMoves.length === 0) {
+          this.winner = actor; this.lastBanner = `🏆 ${actorName} thắng nhờ Phong Tỏa Toàn Cục!`; SoundFX.bell();
+        } else {
+          this.turn = nextTurn;
+        }
+
+        this.renderBoard();
+        if (!this.winner && this.vsBot && this.turn === 2) {
+          setTimeout(() => this.runBotMove(), 550);
+        }
+      },
+
+      runBotMove() {
+        const moves = this.getAllMoves(this.board, 2);
+        if (moves.length === 0) return;
+        let best = moves[0], bestScore = -9999;
+        moves.forEach((m) => {
+          const res = this.simulateMove(this.board, m.fr, m.fc, m.tr, m.tc, 2);
+          let score = res.flipped.length * 25 + Math.random() * 4 + (4 - (Math.abs(m.tr - 2) + Math.abs(m.tc - 2))) * 2;
+          let worstOpp = 0;
+          this.getAllMoves(res.board, 1).forEach((om) => {
+            const or = this.simulateMove(res.board, om.fr, om.fc, om.tr, om.tc, 1);
+            if (or.flipped.length > worstOpp) worstOpp = or.flipped.length;
+          });
+          score -= worstOpp * 18;
+          if (score > bestScore) { bestScore = score; best = m; }
+        });
+        this.executeMove(best.fr, best.fc, best.tr, best.tc);
+      },
+
+      undo() {
+        if (this.history.length === 0) return;
+        let prev = this.history.pop();
+        if (this.vsBot && this.turn === 1 && this.history.length > 0) prev = this.history.pop();
+        this.board = prev.board;
+        this.turn = prev.turn;
+        this.lastBanner = 'Đã đi lại nước trước.';
+        this.winner = null;
+        this.selected = null;
+        this.validTargets = [];
+        this.flippedCells = [];
+        this.lastMoveTo = null;
+        this.renderBoard();
+      },
+
+      countPieces() {
+        let p1 = 0, p2 = 0;
+        for (let r = 0; r < 5; r++) for (let c = 0; c < 5; c++) {
+          if (this.board[r][c] === 1) p1++; else if (this.board[r][c] === 2) p2++;
+        }
+        return { p1, p2 };
+      },
+
+      gridSVGShared() {
+        const p = (i) => 36 + i * 72;
+        let lines = '';
+        for (let i = 0; i < 5; i++) {
+          lines += `<line x1="${p(0)}" y1="${p(i)}" x2="${p(4)}" y2="${p(i)}" stroke="#B89F80" stroke-width="2.5"/>`;
+          lines += `<line x1="${p(i)}" y1="${p(0)}" x2="${p(i)}" y2="${p(4)}" stroke="#B89F80" stroke-width="2.5"/>`;
+        }
+        [[0,0,4,4],[0,4,4,0],[0,2,2,0],[0,2,2,4],[2,0,4,2],[2,4,4,2]].forEach(([r1, c1, r2, c2]) => {
+          lines += `<line x1="${p(c1)}" y1="${p(r1)}" x2="${p(c2)}" y2="${p(r2)}" stroke="#C9B396" stroke-width="2"/>`;
+        });
+        return lines;
+      },
+
+      renderBoard() {
+        const root = document.getElementById('arena-play-root');
+        if (!root) return;
+        const counts = this.countPieces();
+        const p = (i) => 36 + i * 72;
+
+        let nodesSvg = '';
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 5; c++) {
+            const cx = p(c), cy = p(r), val = this.board[r][c];
+            const isSel = this.selected && this.selected.r === r && this.selected.c === c;
+            const isTarget = this.validTargets.some(([vr, vc]) => vr === r && vc === c);
+            const isFlipped = this.flippedCells.includes(`${r},${c}`);
+            const isLast = this.lastMoveTo === `${r},${c}`;
+
+            if (val === 0) {
+              nodesSvg += `
+                <g onclick="ArenaGame.handleCellClick(${r},${c})" class="cursor-pointer">
+                  <circle cx="${cx}" cy="${cy}" r="${isTarget ? 16 : 18}" fill="${isTarget ? 'rgba(132,176,130,0.35)' : 'transparent'}" />
+                  <circle cx="${cx}" cy="${cy}" r="${isTarget ? 9 : 4.5}" fill="${isTarget ? '#629E5F' : '#C9B396'}" stroke="${isTarget ? '#FFFDF9' : 'none'}" stroke-width="2"/>
+                </g>
+              `;
+            } else {
+              const fill = val === 1 ? '#6A97BF' : '#E39366';
+              const stroke = isSel ? '#3B2F2A' : isFlipped ? '#569454' : isLast ? '#D49A35' : '#FFFDF9';
+              nodesSvg += `
+                <g onclick="ArenaGame.handleCellClick(${r},${c})" class="cursor-pointer ${isFlipped ? 'piece-pop' : ''}">
+                  ${isSel ? `<circle cx="${cx}" cy="${cy}" r="23" fill="none" stroke="#3B2F2A" stroke-width="2.5" stroke-dasharray="4 3"/>` : ''}
+                  <circle cx="${cx}" cy="${cy}" r="18" fill="${fill}" stroke="${stroke}" stroke-width="${isSel || isFlipped || isLast ? 3.5 : 2.5}" />
+                  <circle cx="${cx}" cy="${cy}" r="11" fill="none" stroke="rgba(255,253,249,0.45)" stroke-width="1.5"/>
+                  <text x="${cx}" y="${cy + 4.5}" text-anchor="middle" font-size="12" fill="#FFFDF9" font-weight="bold">${val === 1 ? '✦' : '❖'}</text>
+                </g>
+              `;
+            }
+          }
+        }
+
+        root.innerHTML = `
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 vintage-card p-4 sm:p-5 flex flex-col items-center space-y-3 bg-cream">
+              <div class="w-full p-3 rounded-xl text-center text-xs sm:text-sm font-bold border ${
+                this.winner ? 'bg-honeyBg border-honey text-cocoa'
+                : this.turn === 1 ? 'bg-powderBg border-powder text-[#244B6E]' : 'bg-[#FDF1E8] border-peach text-[#944E25]'
+              }">${esc(this.lastBanner)}</div>
+              <div class="w-full max-w-[390px] aspect-square rounded-2xl bg-[#FAF3E6] border-2 border-[#D4BFA2] p-2 shadow-inner">
+                <svg viewBox="0 0 360 360" class="w-full h-full select-none">${this.gridSVGShared()}${nodesSvg}</svg>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              <div class="vintage-card p-5 space-y-4">
+                <h4 class="font-serif text-lg font-bold text-cocoa">Tỷ Số Quân Trên Sa Bàn (16 quân)</h4>
+                <div class="grid grid-cols-2 gap-3">
+                  <div class="p-3.5 rounded-2xl border-2 text-center ${this.turn === 1 && !this.winner ? 'bg-powderBg border-powder shadow-sm' : 'bg-cream border-chestnut'}">
+                    <div class="text-xs font-bold text-[#295175]">✦ Xanh Dương Phấn</div>
+                    <div class="font-serif text-3xl font-bold text-cocoa mt-1">${counts.p1}</div>
+                    <div class="text-[10px] text-sepia">${this.turn === 1 && !this.winner ? 'Đang tới lượt' : 'Chờ lượt'}</div>
+                  </div>
+                  <div class="p-3.5 rounded-2xl border-2 text-center ${this.turn === 2 && !this.winner ? 'bg-[#FDF1E8] border-peach shadow-sm' : 'bg-cream border-chestnut'}">
+                    <div class="text-xs font-bold text-[#9C5228]">❖ ${this.vsBot ? 'Bot Cam Đào' : 'Cam Đào'}</div>
+                    <div class="font-serif text-3xl font-bold text-cocoa mt-1">${counts.p2}</div>
+                    <div class="text-[10px] text-sepia">${this.turn === 2 && !this.winner ? 'Đang tới lượt' : 'Chờ lượt'}</div>
+                  </div>
+                </div>
+
+                <div class="space-y-2 pt-1">
+                  <p class="text-xs font-semibold text-sepia">Chế độ thi đấu:</p>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="ArenaGame.vsBot=false; ArenaGame.resetGame();" class="py-2 rounded-xl text-xs font-bold border-2 transition ${!this.vsBot ? 'bg-powder text-ivory border-[#5C86AC]' : 'bg-cream text-cocoa border-chestnut'}">👥 2 Người Chung Máy</button>
+                    <button onclick="ArenaGame.vsBot=true; ArenaGame.resetGame();" class="py-2 rounded-xl text-xs font-bold border-2 transition ${this.vsBot ? 'bg-peach text-ivory border-[#C77E52]' : 'bg-cream text-cocoa border-chestnut'}">🤖 Đấu Với Bot AI</button>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button onclick="ArenaGame.undo()" ${this.history.length === 0 ? 'disabled' : ''} class="btn-vintage py-2.5 rounded-xl text-xs font-bold bg-creamDeep border border-chestnutDark text-cocoa ${this.history.length === 0 ? 'opacity-45' : ''}">↩️ Đi Lại (Undo)</button>
+                  <button onclick="ArenaGame.resetGame()" class="btn-vintage py-2.5 rounded-xl text-xs font-bold bg-cocoa text-ivory">🔄 Chơi Lại</button>
+                </div>
+              </div>
+
+              <div class="vintage-card p-4 bg-powderBg/40 border-powder/50 text-xs text-sepia space-y-1">
+                <p class="font-bold text-cocoa">💡 Mẹo nhanh:</p>
+                <p>Chạm vào quân của bạn → Các chấm xanh lá là ô trống đi được. Dùng thế <strong>Mở Gánh</strong> để bẫy đối phương lật ngược thế cờ!</p>
+              </div>
+            </div>
+          </div>
+        `;
+      },
+
+      setDemo(type) { this.demoType = type; this.demoStep = 0; this.renderDemo(); },
+      toggleDemoStep() { this.demoStep = this.demoStep === 0 ? 1 : 0; SoundFX.chime(); this.renderDemo(); },
+
+      renderDemo() {
+        const box = document.getElementById('arena-demo-svg');
+        const desc = document.getElementById('arena-demo-desc');
+        const playBtn = document.getElementById('arena-demo-play-btn');
+        if (!box || !desc) return;
+
+        ['ganh', 'vay', 'moganh'].forEach((k) => {
+          const b = document.getElementById(`demo-btn-${k}`);
+          if (b) b.className = `py-2 rounded-xl text-xs font-bold border transition ${this.demoType === k ? 'bg-powder text-ivory border-[#5C86AC]' : 'bg-ivory text-cocoa border-chestnut'}`;
+        });
+        playBtn.textContent = this.demoStep === 0 ? '▶ Xem Thực Hiện Nước Đi' : '↺ Xem Trạng Thái Ban Đầu';
+
+        const p = (i) => 36 + i * 72;
+        let pieces = [], arrow = null;
+        if (this.demoType === 'ganh') {
+          if (this.demoStep === 0) {
+            pieces = [{ r: 2, c: 1, t: 2 }, { r: 2, c: 3, t: 2 }, { r: 3, c: 2, t: 1, hi: true }];
+            arrow = [3, 2, 2, 2];
+            desc.innerHTML = 'Quân <strong>Xanh</strong> tiến vào ô giữa kẹp đôi 2 quân <strong>Cam</strong> đối xứng...';
+          } else {
+            pieces = [{ r: 2, c: 1, t: 1, flip: true }, { r: 2, c: 3, t: 1, flip: true }, { r: 2, c: 2, t: 1, hi: true }];
+            desc.innerHTML = '<strong>GÁNH thành công!</strong> Cả 2 quân Cam lập tức đổi màu sang Xanh!';
+          }
+        } else if (this.demoType === 'vay') {
+          if (this.demoStep === 0) {
+            pieces = [{ r: 0, c: 0, t: 2 }, { r: 0, c: 1, t: 1 }, { r: 1, c: 0, t: 1 }, { r: 2, c: 2, t: 1, hi: true }];
+            arrow = [2, 2, 1, 1];
+            desc.innerHTML = 'Quân <strong>Cam</strong> ở góc chỉ còn 1 lối thoát chéo duy nhất tại (1,1)...';
+          } else {
+            pieces = [{ r: 0, c: 0, t: 1, flip: true }, { r: 0, c: 1, t: 1 }, { r: 1, c: 0, t: 1 }, { r: 1, c: 1, t: 1, hi: true }];
+            desc.innerHTML = '<strong>VÂY thành công!</strong> Hết đường đi hợp lệ nên quân Cam lập tức đổi màu!';
+          }
+        } else {
+          if (this.demoStep === 0) {
+            pieces = [{ r: 2, c: 1, t: 1 }, { r: 2, c: 3, t: 1 }, { r: 1, c: 2, t: 2 }, { r: 3, c: 2, t: 1, hi: true }];
+            arrow = [3, 2, 4, 2];
+            desc.innerHTML = '<strong>Mở Gánh:</strong> Quân Xanh cố tình lùi ra mở trống ô giữa dụ Cam vào gánh...';
+          } else {
+            pieces = [{ r: 2, c: 1, t: 2 }, { r: 2, c: 2, t: 2 }, { r: 2, c: 3, t: 2 }, { r: 4, c: 2, t: 1 }, { r: 0, c: 2, t: 1, hi: true }];
+            desc.innerHTML = 'Khi Cam sập bẫy tiến vào giữa, Xanh tung cú gánh ngược lượt sau lật ngược thế cờ!';
+          }
+        }
+
+        const arrowSvg = arrow ? `<line x1="${p(arrow[1])}" y1="${p(arrow[0])}" x2="${p(arrow[3])}" y2="${p(arrow[2])}" stroke="#3B2F2A" stroke-width="4" stroke-dasharray="6 4"/>` : '';
+        const pcsSvg = pieces.map((q) => {
+          const fill = q.t === 1 ? '#6A97BF' : '#E39366';
+          return `<circle cx="${p(q.c)}" cy="${p(q.r)}" r="18" fill="${fill}" stroke="${q.flip ? '#569454' : q.hi ? '#3B2F2A' : '#FFFDF9'}" stroke-width="${q.flip || q.hi ? 3.5 : 2.5}" class="${q.flip ? 'piece-pop' : ''}"/>`;
+        }).join('');
+
+        box.innerHTML = `<svg viewBox="0 0 360 360" class="w-full h-full bg-[#FAF3E6] rounded-2xl border-2 border-[#D4BFA2]">${this.gridSVGShared()}${arrowSvg}${pcsSvg}</svg>`;
+      }
+    };
+
+    /* ============================================================
+       5. TRÒ 4: THE LAST THRONE — BÀN CỜ 6×6 & 35 THẺ HÀNH LANG
+       ============================================================ */
+    const OPPOSITE_PORT = { 0: 5, 1: 4, 2: 7, 3: 6, 4: 1, 5: 0, 6: 3, 7: 2 };
+    const PORT_DIR = { 0: [-1, 0], 1: [-1, 0], 2: [0, 1], 3: [0, 1], 4: [1, 0], 5: [1, 0], 6: [0, -1], 7: [0, -1] };
+    const PORT_POS = { 0: [33.3, 0], 1: [66.7, 0], 2: [100, 33.3], 3: [100, 66.7], 4: [66.7, 100], 5: [33.3, 100], 6: [0, 66.7], 7: [0, 33.3] };
+    const PORT_CTRL = { 0: [33.3, 28], 1: [66.7, 28], 2: [72, 33.3], 3: [72, 66.7], 4: [66.7, 72], 5: [33.3, 72], 6: [28, 66.7], 7: [28, 33.3] };
+
+    // Sinh toán học đủ chính xác 35 Thẻ Hành Lang không trùng lặp khi xoay
+    function generateAll35HallwayTiles() {
+      const allMatchings = [];
+      function bt(rem, cur) {
+        if (rem.length === 0) { allMatchings.push(cur); return; }
+        const first = rem[0];
+        for (let i = 1; i < rem.length; i++) {
+          const second = rem[i];
+          bt(rem.filter((_, idx) => idx !== 0 && idx !== i), [...cur, [first, second]]);
+        }
+      }
+      bt([0, 1, 2, 3, 4, 5, 6, 7], []);
+
+      const canonicalKey = (pairs) => [0, 1, 2, 3].map((k) => {
+        const rp = pairs.map(([a, b]) => {
+          const na = (a + k * 2) % 8, nb = (b + k * 2) % 8;
+          return na < nb ? [na, nb] : [nb, na];
+        }).sort((x, y) => x[0] - y[0]);
+        return JSON.stringify(rp);
+      }).sort()[0];
+
+      const seen = new Set(), unique35 = [];
+      allMatchings.forEach((m) => {
+        const key = canonicalKey(m);
+        if (!seen.has(key)) { seen.add(key); unique35.push({ id: unique35.length + 1, pairs: m }); }
+      });
+      return unique35;
+    }
+
+    const ALL_35_TILES = generateAll35HallwayTiles();
+    const THRONE_COLORS = [
+      { name: 'Hiệp sĩ Xô Thơm', hex: '#4F8A4C' },
+      { name: 'Hiệp sĩ San Hô', hex: '#D16A6A' },
+      { name: 'Hiệp sĩ Lam Phấn', hex: '#5A89B5' },
+      { name: 'Hiệp sĩ Vàng Cát', hex: '#C98F2B' }
+    ];
+
+    const ThroneGame = {
+      configPlayers: 2,
+      vsBot: true,
+      phase: 'setup_pos',
+      board: [],
+      deck: [],
+      players: [],
+      turnIdx: 0,
+      sealHolderId: null,
+      selectedCardIdx: 0,
+      selectedRot: 0,
+      placedCount: 0,
+      logMsg: '',
+      winners: [],
+
+      init() { this.resetGame(); },
+
+      shuffle(arr) {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      },
+
+      rotatePairs(pairs, rot) { return pairs.map(([a, b]) => [(a + rot * 2) % 8, (b + rot * 2) % 8]); },
+
+      getPartner(pairs, rot, entryPort) {
+        const rp = this.rotatePairs(pairs, rot);
+        for (const [a, b] of rp) {
+          if (a === entryPort) return b;
+          if (b === entryPort) return a;
+        }
+        return entryPort;
+      },
+
+      resetGame() {
+        this.board = Array.from({ length: 6 }, () => Array(6).fill(null));
+        this.deck = this.shuffle(ALL_35_TILES.map((t) => ({ ...t })));
+        this.players = Array.from({ length: this.configPlayers }, (_, i) => ({
+          id: i,
+          name: (this.vsBot && i > 0) ? `Bot ${THRONE_COLORS[i].name.split(' ').slice(2).join(' ')}` : THRONE_COLORS[i].name,
+          color: THRONE_COLORS[i].hex,
+          isBot: this.vsBot && i > 0,
+          alive: true,
+          placed: false,
+          r: -1, c: -1, port: -1,
+          hand: []
+        }));
+        this.players.forEach((p) => { for (let k = 0; k < 3; k++) if (this.deck.length) p.hand.push(this.deck.pop()); });
+
+        this.phase = 'setup_pos';
+        this.turnIdx = 0;
+        this.sealHolderId = null;
+        this.selectedCardIdx = 0;
+        this.selectedRot = 0;
+        this.placedCount = 0;
+        this.winners = [];
+        this.logMsg = `Mời ${this.players[0].name} chọn 1 chấm tròn ở mép viền ngoài bàn cờ 6×6 để xuất phát!`;
+        this.render();
+      },
+
+      getBorderStartSpots() {
+        const spots = [];
+        for (let c = 0; c < 6; c++) spots.push({ r: 0, c, port: 0 }, { r: 0, c, port: 1 });
+        for (let r = 0; r < 6; r++) spots.push({ r, c: 5, port: 2 }, { r, c: 5, port: 3 });
+        for (let c = 5; c >= 0; c--) spots.push({ r: 5, c, port: 4 }, { r: 5, c, port: 5 });
+        for (let r = 5; r >= 0; r--) spots.push({ r, c: 0, port: 6 }, { r, c: 0, port: 7 });
+        return spots;
+      },
+
+      pickStartSpot(r, c, port) {
+        if (this.phase !== 'setup_pos') return;
+        const p = this.players[this.turnIdx];
+        if (!p || p.isBot) return;
+        if (this.players.some((x) => x.placed && x.r === r && x.c === c && x.port === port)) {
+          Notify.toast('Vị trí xuất phát này đã có người chọn!', 'rose');
+          return;
+        }
+        this.assignStartSpot(p, r, c, port);
+      },
+
+      assignStartSpot(p, r, c, port) {
+        p.r = r; p.c = c; p.port = port; p.placed = true;
+        SoundFX.woodTap();
+
+        const nextUnplaced = this.players.findIndex((x) => !x.placed);
+        if (nextUnplaced === -1) {
+          this.phase = 'playing';
+          this.turnIdx = 0;
+          this.selectedCardIdx = 0;
+          this.selectedRot = 0;
+          this.logMsg = `Bắt đầu! Lượt của ${this.players[0].name}: chọn thẻ, xoay 90° và nhấn "Đặt Thẻ & Trượt".`;
+          this.render();
+          return;
+        }
+
+        this.turnIdx = nextUnplaced;
+        const nextP = this.players[this.turnIdx];
+        if (nextP.isBot) {
+          this.logMsg = `${nextP.name} đang chọn vị trí xuất phát...`;
+          this.render();
+          setTimeout(() => {
+            const open = this.getBorderStartSpots().filter((s) => !this.players.some((x) => x.placed && x.r === s.r && x.c === s.c && x.port === s.port));
+            const chosen = open[Math.floor(Math.random() * open.length)];
+            this.assignStartSpot(nextP, chosen.r, chosen.c, chosen.port);
+          }, 320);
+        } else {
+          this.logMsg = `Mời ${nextP.name} chọn 1 chấm tròn ở viền ngoài để xuất phát!`;
+          this.render();
+        }
+      },
+
+      simulatePlacement(tr, tc, tile, rot) {
+        const tempBoard = this.board.map((row) => [...row]);
+        tempBoard[tr][tc] = { id: tile.id, pairs: tile.pairs, rot };
+
+        const snapshots = this.players.map((p) => ({
+          id: p.id, alive: p.alive, r: p.r, c: p.c, port: p.port,
+          eliminatedNow: false, reason: '', traversed: []
+        }));
+
+        snapshots.forEach((sp) => {
+          if (!sp.alive || sp.r !== tr || sp.c !== tc) return;
+          let cr = sp.r, cc = sp.c, entry = sp.port, guard = 0;
+          while (guard++ < 80) {
+            const cell = tempBoard[cr][cc];
+            if (!cell) break;
+            const exit = this.getPartner(cell.pairs, cell.rot, entry);
+            sp.traversed.push({ r: cr, c: cc, from: entry, to: exit });
+
+            const [dr, dc] = PORT_DIR[exit];
+            const nr = cr + dr, nc = cc + dc;
+            if (nr < 0 || nr >= 6 || nc < 0 || nc >= 6) {
+              sp.alive = false; sp.eliminatedNow = true; sp.reason = 'Văng khỏi mép ngoài bàn cờ!';
+              break;
+            }
+            cr = nr; cc = nc; entry = OPPOSITE_PORT[exit];
+          }
+          sp.r = cr; sp.c = cc; sp.port = entry;
+        });
+
+        // Kiểm tra đâm trực diện
+        for (let i = 0; i < snapshots.length; i++) {
+          for (let j = i + 1; j < snapshots.length; j++) {
+            const a = snapshots[i], b = snapshots[j];
+            if (!a.traversed.length || !b.traversed.length) continue;
+            let collided = false;
+            for (const sa of a.traversed) {
+              for (const sb of b.traversed) {
+                if (sa.r === sb.r && sa.c === sb.c && sa.from === sb.to && sa.to === sb.from) { collided = true; break; }
+              }
+              if (collided) break;
+            }
+            if (collided) {
+              a.alive = false; a.eliminatedNow = true; a.reason = 'Đâm trực diện!';
+              b.alive = false; b.eliminatedNow = true; b.reason = 'Đâm trực diện!';
+            }
+          }
+        }
+        return snapshots;
+      },
+
+      hasAnySafeMove(player) {
+        for (let ci = 0; ci < player.hand.length; ci++) {
+          for (let rot = 0; rot < 4; rot++) {
+            const me = this.simulatePlacement(player.r, player.c, player.hand[ci], rot).find((x) => x.id === player.id);
+            if (me && me.alive) return true;
+          }
+        }
+        return false;
+      },
+
+      placeSelectedTile() {
+        if (this.phase !== 'playing') return;
+        const p = this.players[this.turnIdx];
+        if (!p || !p.alive || p.isBot) return;
+        const tile = p.hand[this.selectedCardIdx];
+        if (!tile) return;
+
+        const sim = this.simulatePlacement(p.r, p.c, tile, this.selectedRot);
+        const me = sim.find((x) => x.id === p.id);
+        if (!me.alive && this.hasAnySafeMove(p)) {
+          Notify.toast('⚠️ Quy tắc Bắt Buộc Sinh Tồn: Hãy xoay thẻ hoặc chọn thẻ khác để sống sót!', 'rose');
+          return;
+        }
+        this.commitPlacement(p, this.selectedCardIdx, this.selectedRot);
+      },
+
+      commitPlacement(p, cardIdx, rot) {
+        const tile = p.hand.splice(cardIdx, 1)[0];
+        const tr = p.r, tc = p.c;
+        const sim = this.simulatePlacement(tr, tc, tile, rot);
+
+        this.board[tr][tc] = { id: tile.id, pairs: tile.pairs, rot };
+        this.placedCount += 1;
+        SoundFX.woodTap();
+
+        const eliminatedNow = [];
+        sim.forEach((sp) => {
+          const target = this.players[sp.id];
+          target.r = sp.r; target.c = sp.c; target.port = sp.port;
+          if (sp.eliminatedNow) {
+            target.alive = false;
+            eliminatedNow.push({ player: target, reason: sp.reason });
+            if (target.hand.length > 0) {
+              this.deck.unshift(...this.shuffle(target.hand.splice(0)));
+            }
+          }
+        });
+
+        // Ấn Tín Vương Quyền: ưu tiên rút trước khi có bài trả về
+        if (eliminatedNow.length > 0 && this.sealHolderId !== null && this.deck.length > 0) {
+          const n = this.players.length;
+          for (let step = 0; step < n; step++) {
+            const pl = this.players[(this.sealHolderId + step) % n];
+            if (pl.alive && pl.hand.length < 3 && this.deck.length > 0) pl.hand.push(this.deck.pop());
+          }
+          this.sealHolderId = null;
+        }
+
+        if (p.alive && p.hand.length < 3) {
+          if (this.deck.length > 0) p.hand.push(this.deck.pop());
+          else if (this.sealHolderId === null) {
+            this.sealHolderId = p.id;
+            Notify.toast(`🏅 Chồng bài hết sạch! ${p.name} nhận Ấn Tín Vương Quyền!`, 'honey');
+          }
+        }
+
+        const survivors = this.players.filter((x) => x.alive);
+        if (survivors.length === 1) {
+          this.phase = 'gameover'; this.winners = [survivors[0]];
+          this.logMsg = `👑 ${survivors[0].name} là Hiệp Sĩ duy nhất trụ lại và giành Ngôi Vua!`;
+          SoundFX.bell(); this.render(); return;
+        }
+        if (survivors.length === 0) {
+          this.phase = 'gameover'; this.winners = eliminatedNow.map((e) => e.player);
+          this.logMsg = `🤝 ĐỒNG CHIẾN THẮNG! Các Hiệp Sĩ cuối cùng bị loại cùng lúc!`;
+          SoundFX.bell(); this.render(); return;
+        }
+        if (this.placedCount >= 35 || survivors.every((x) => x.hand.length === 0)) {
+          this.phase = 'gameover'; this.winners = survivors;
+          this.logMsg = `🤝 ĐỒNG CHIẾN THẮNG! Đại Sảnh 35 Thẻ Hành Lang đã hoàn tất!`;
+          SoundFX.bell(); this.render(); return;
+        }
+
+        if (eliminatedNow.length > 0) {
+          SoundFX.chime();
+          Notify.toast(`💀 Bị loại: ${eliminatedNow.map((e) => `${e.player.name} (${e.reason})`).join('; ')}`, 'rose');
+        }
+
+        // Chuyển lượt sang người sống còn thẻ tiếp theo
+        let next = (this.turnIdx + 1) % this.players.length;
+        let guard = 0;
+        while ((!this.players[next].alive || this.players[next].hand.length === 0) && guard++ < 10) {
+          next = (next + 1) % this.players.length;
+        }
+        this.turnIdx = next;
+        this.selectedCardIdx = 0;
+        this.selectedRot = 0;
+
+        const nextP = this.players[this.turnIdx];
+        this.logMsg = `Lượt của ${nextP.name} — Đặt thẻ vào ô (${nextP.r + 1}, ${nextP.c + 1}).`;
+        this.render();
+
+        if (nextP.isBot) setTimeout(() => this.runBotTurn(nextP), 600);
+      },
+
+      runBotTurn(bot) {
+        if (this.phase !== 'playing' || !bot.alive || bot.hand.length === 0) return;
+        const safe = [], all = [];
+        for (let ci = 0; ci < bot.hand.length; ci++) {
+          for (let rot = 0; rot < 4; rot++) {
+            const sim = this.simulatePlacement(bot.r, bot.c, bot.hand[ci], rot);
+            const me = sim.find((x) => x.id === bot.id);
+            const kills = sim.filter((x) => x.id !== bot.id && x.eliminatedNow).length;
+            const center = me.alive ? (6 - (Math.abs(me.r - 2.5) + Math.abs(me.c - 2.5))) : -100;
+            const item = { ci, rot, score: kills * 20 + center + Math.random() * 2 };
+            all.push(item);
+            if (me.alive) safe.push(item);
+          }
+        }
+        const pool = safe.length > 0 ? safe : all;
+        pool.sort((a, b) => b.score - a.score);
+        this.commitPlacement(bot, pool[0].ci, pool[0].rot);
+      },
+
+      tilePathsSVG(pairs, rot, strokeColor = '#466E45', strokeW = 6) {
+        return this.rotatePairs(pairs, rot).map(([a, b]) => {
+          const [x1, y1] = PORT_POS[a], [cx1, cy1] = PORT_CTRL[a], [cx2, cy2] = PORT_CTRL[b], [x2, y2] = PORT_POS[b];
+          return `
+            <path d="M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}" fill="none" stroke="#FFFDF9" stroke-width="${strokeW + 3.5}" stroke-linecap="round"/>
+            <path d="M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}" fill="none" stroke="${strokeColor}" stroke-width="${strokeW}" stroke-linecap="round"/>
+          `;
+        }).join('');
+      },
+
+      renderBoardSVG(previewSafe = true) {
+        const S = 76, PAD = 22, SIZE = S * 6 + PAD * 2;
+        const curP = this.players[this.turnIdx];
+        const showGhost = this.phase === 'playing' && curP && curP.alive && !curP.isBot && curP.hand[this.selectedCardIdx];
+
+        let cellsSvg = '';
+        for (let r = 0; r < 6; r++) {
+          for (let c = 0; c < 6; c++) {
+            const x = PAD + c * S, y = PAD + r * S;
+            const tile = this.board[r][c];
+            const isTarget = showGhost && curP.r === r && curP.c === c;
+            const targetFill = previewSafe ? '#FEF6E4' : '#FCEAEA';
+            const targetStroke = previewSafe ? '#C98F2B' : '#D16A6A';
+
+            cellsSvg += `<rect x="${x}" y="${y}" width="${S}" height="${S}" rx="4" fill="${tile ? '#F4F9F2' : isTarget ? targetFill : '#FAF5EA'}" stroke="${isTarget ? targetStroke : '#C9D6C3'}" stroke-width="${isTarget ? 2.5 : 1.2}"/>`;
+
+            if (tile) {
+              cellsSvg += `<g transform="translate(${x},${y}) scale(${S / 100})">${this.tilePathsSVG(tile.pairs, tile.rot, '#5B8759', 7)}</g>`;
+            } else if (isTarget) {
+              const gTile = curP.hand[this.selectedCardIdx];
+              cellsSvg += `<g opacity="0.72" transform="translate(${x},${y}) scale(${S / 100})">${this.tilePathsSVG(gTile.pairs, this.selectedRot, targetStroke, 7)}</g>`;
+            }
+          }
+        }
+
+        let spotsSvg = '';
+        if (this.phase === 'setup_pos') {
+          this.getBorderStartSpots().forEach((sp) => {
+            if (this.players.some((x) => x.placed && x.r === sp.r && x.c === sp.c && x.port === sp.port)) return;
+            const [px, py] = PORT_POS[sp.port];
+            const cx = PAD + sp.c * S + (px / 100) * S, cy = PAD + sp.r * S + (py / 100) * S;
+            spotsSvg += `<circle onclick="ThroneGame.pickStartSpot(${sp.r},${sp.c},${sp.port})" cx="${cx}" cy="${cy}" r="8" fill="#FFFDF9" stroke="#5B8759" stroke-width="2.5" class="cursor-pointer hover:fill-[#84B082]"/>`;
+          });
+        }
+
+        let pawnsSvg = '';
+        this.players.forEach((p) => {
+          if (!p.alive || !p.placed) return;
+          const [px, py] = PORT_POS[p.port];
+          const cx = PAD + p.c * S + (px / 100) * S, cy = PAD + p.r * S + (py / 100) * S;
+          const isTurn = this.phase === 'playing' && this.turnIdx === p.id;
+          pawnsSvg += `
+            <g>
+              ${isTurn ? `<circle cx="${cx}" cy="${cy}" r="14" fill="none" stroke="${p.color}" stroke-width="2.5" stroke-dasharray="4 3"/>` : ''}
+              <circle cx="${cx}" cy="${cy}" r="10.5" fill="${p.color}" stroke="#FFFDF9" stroke-width="2.5"/>
+              <text x="${cx}" y="${cy + 3.8}" text-anchor="middle" font-size="9.5" fill="#FFFDF9" font-weight="bold">${p.id + 1}</text>
+            </g>
+          `;
+        });
+
+        return `<svg viewBox="0 0 ${SIZE} ${SIZE}" class="w-full h-full select-none bg-[#EEF4EB] rounded-2xl border-2 border-[#B9CEB4]">${cellsSvg}${spotsSvg}${pawnsSvg}</svg>`;
+      },
+
+      render() {
+        const root = document.getElementById('throne-play-root');
+        if (!root) return;
+        const curP = this.players[this.turnIdx];
+
+        let previewSafe = true;
+        if (this.phase === 'playing' && curP && curP.alive && !curP.isBot && curP.hand[this.selectedCardIdx]) {
+          const sim = this.simulatePlacement(curP.r, curP.c, curP.hand[this.selectedCardIdx], this.selectedRot);
+          const me = sim.find((x) => x.id === curP.id);
+          previewSafe = !!(me && me.alive);
+        }
+
+        root.innerHTML = `
+          <div class="vintage-card p-4 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label class="font-semibold text-sepia">Số người:</label>
+              <select onchange="ThroneGame.configPlayers=parseInt(this.value,10); ThroneGame.resetGame();" class="bg-cream border border-chestnutDark rounded-lg px-2 py-1 font-bold text-cocoa">
+                <option value="2" ${this.configPlayers === 2 ? 'selected' : ''}>2 Hiệp Sĩ</option>
+                <option value="3" ${this.configPlayers === 3 ? 'selected' : ''}>3 Hiệp Sĩ</option>
+                <option value="4" ${this.configPlayers === 4 ? 'selected' : ''}>4 Hiệp Sĩ</option>
+              </select>
+              <button onclick="ThroneGame.vsBot=!ThroneGame.vsBot; ThroneGame.resetGame();" class="px-3 py-1.5 rounded-xl font-bold border ${this.vsBot ? 'bg-sage text-ivory border-[#5D8A5B]' : 'bg-cream text-cocoa border-chestnut'}">
+                ${this.vsBot ? '🤖 Chơi cùng Bot' : '👥 Nhiều người chung máy'}
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span class="px-3 py-1 rounded-full bg-sageBg border border-sage/60 text-[#2F592E] font-bold">🃏 Chồng bài: ${this.deck.length} thẻ</span>
+              <span class="px-3 py-1 rounded-full bg-honeyBg border border-honey text-[#7A5312] font-bold">🏅 Ấn Tín: ${this.sealHolderId !== null ? esc(this.players[this.sealHolderId].name) : 'Đang để ngửa'}</span>
+              <button onclick="ThroneGame.resetGame()" class="btn-vintage px-3 py-1.5 rounded-xl font-bold bg-cocoa text-ivory">🔄 Ván Mới</button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+            <div class="lg:col-span-7 vintage-card p-4 flex flex-col items-center space-y-3 bg-cream">
+              <div class="w-full p-3 rounded-xl text-center text-xs sm:text-sm font-bold border ${
+                this.phase === 'gameover' ? 'bg-honeyBg border-honey text-cocoa' : 'bg-sageBg border-sage text-[#2B5229]'
+              }">${esc(this.logMsg)}</div>
+              <div class="w-full max-w-[460px] aspect-square">${this.renderBoardSVG(previewSafe)}</div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-4">
+              ${this.phase === 'gameover' ? `
+                <div class="vintage-card p-5 bg-honeyBg border-honey text-center space-y-3">
+                  <div class="text-4xl">👑</div>
+                  <h4 class="font-serif text-xl font-bold text-cocoa">
+                    ${this.winners.length === 1 ? `${esc(this.winners[0].name)} Giành Ngôi Vua!` : `Đồng Chiến Thắng: ${this.winners.map(w => esc(w.name)).join(' & ')}`}
+                  </h4>
+                  <button onclick="ThroneGame.resetGame()" class="btn-vintage px-5 py-2.5 rounded-xl text-xs font-bold bg-cocoa text-ivory">Chơi Lại Đại Sảnh 6×6</button>
+                </div>
+              ` : this.phase === 'playing' && curP && !curP.isBot ? `
+                <div class="vintage-card p-4 space-y-3.5">
+                  <div class="flex items-center justify-between gap-2">
+                    <h4 class="font-serif font-bold text-base text-cocoa flex items-center gap-2">
+                      <span class="w-3.5 h-3.5 rounded-full inline-block" style="background:${curP.color}"></span>
+                      Bài của ${esc(curP.name)}
+                    </h4>
+                    <span class="text-[11px] font-bold px-2 py-0.5 rounded-full ${previewSafe ? 'bg-sageBg text-[#2F592E]' : 'bg-roseBg text-[#8C3333]'}">
+                      ${previewSafe ? '✓ Góc đặt an toàn' : '⚠️ Cảnh báo văng/đâm!'}
+                    </span>
+                  </div>
+
+                  <div class="grid grid-cols-3 gap-2.5">
+                    ${curP.hand.map((tile, idx) => {
+                      const sel = idx === this.selectedCardIdx;
+                      const rot = sel ? this.selectedRot : 0;
+                      return `
+                        <button onclick="ThroneGame.selectedCardIdx=${idx}; ThroneGame.selectedRot=0; ThroneGame.render();" class="p-2 rounded-2xl border-2 flex flex-col items-center gap-1 transition ${sel ? 'bg-honeyBg border-[#C98F2B] shadow-sm scale-[1.03]' : 'bg-cream border-chestnut hover:border-sage'}">
+                          <svg viewBox="0 0 100 100" class="w-full aspect-square rounded-lg bg-[#F4F9F2] border border-[#C9D6C3]">
+                            ${this.tilePathsSVG(tile.pairs, rot, sel ? '#B57B1B' : '#5B8759', 8)}
+                          </svg>
+                          <span class="text-[10px] font-bold text-cocoa">Thẻ #${tile.id}</span>
+                        </button>
+                      `;
+                    }).join('')}
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2.5 pt-1">
+                    <button onclick="ThroneGame.selectedRot=(ThroneGame.selectedRot+1)%4; SoundFX.woodTap(); ThroneGame.render();" class="btn-vintage py-3 rounded-xl text-xs font-bold bg-honeyBg border border-honey text-[#7A5312]">
+                      🔄 Xoay 90° (${this.selectedRot * 90}°)
+                    </button>
+                    <button onclick="ThroneGame.placeSelectedTile()" class="btn-vintage py-3 rounded-xl text-xs sm:text-sm font-bold ${previewSafe ? 'bg-sage text-ivory' : 'bg-rose text-ivory'} shadow-sm">
+                      ✓ Đặt Thẻ & Trượt
+                    </button>
+                  </div>
+                </div>
+              ` : `
+                <div class="vintage-card p-5 text-center space-y-2">
+                  <div class="text-3xl">🧭</div>
+                  <p class="font-serif font-bold text-base text-cocoa">${this.phase === 'setup_pos' ? 'Chọn Vị Trí Xuất Phát' : 'Bot đang suy tính nước đi...'}</p>
+                  <p class="text-xs text-sepia">${this.phase === 'setup_pos' ? 'Chạm vào bất kỳ chấm tròn trắng nào ở viền ngoài bàn cờ 6×6 để đặt Quân Hiệp Sĩ.' : 'Vui lòng chờ giây lát...'}</p>
+                </div>
+              `}
+
+              <div class="vintage-card p-4 space-y-2">
+                <h4 class="font-serif font-bold text-sm text-cocoa">Trạng Thái Hiệp Sĩ (Đã đặt ${this.placedCount}/35 thẻ)</h4>
+                <div class="space-y-1.5">
+                  ${this.players.map((p) => `
+                    <div class="px-3 py-2 rounded-xl border flex items-center justify-between text-xs ${this.turnIdx === p.id && this.phase === 'playing' ? 'bg-sageBg/70 border-sage font-bold' : 'bg-cream border-chestnut'}">
+                      <span class="flex items-center gap-2 text-cocoa">
+                        <span class="w-3.5 h-3.5 rounded-full inline-block" style="background:${p.color}"></span>
+                        ${esc(p.name)} ${this.sealHolderId === p.id ? '🏅' : ''}
+                      </span>
+                      <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.alive ? 'bg-sageBg text-[#2F592E]' : 'bg-roseBg text-[#8C3333]'}">
+                        ${p.alive ? `Sống • ${p.hand.length} thẻ` : 'Đã bị loại'}
+                      </span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+    };
+
+    /* ============================================================
+       6. BẢNG ĐIỂM 4 CHẶNG LIÊN HOÀN (LƯU TỰ ĐỘNG)
+       ============================================================ */
+    const Campaign = {
+      STORAGE_KEY: 'tlk_campaign_scores_v1',
+      players: [
+        { name: 'Người chơi 1', scores: [0, 0, 0, 0] },
+        { name: 'Người chơi 2', scores: [0, 0, 0, 0] },
+        { name: 'Người chơi 3', scores: [0, 0, 0, 0] },
+        { name: 'Người chơi 4', scores: [0, 0, 0, 0] }
+      ],
+      stages: ['🏰 Road', '🩸 Blood', '⚔️ Arena', '👑 Throne'],
+
+      init() {
+        try {
+          const saved = localStorage.getItem(this.STORAGE_KEY);
+          if (saved) {
+            const parsed = JSON.parse(saved);
+            if (Array.isArray(parsed) && parsed.length >= 2) this.players = parsed;
+          }
+        } catch (e) {}
+        this.renderPreview();
+      },
+
+      save() {
+        try { localStorage.setItem(this.STORAGE_KEY, JSON.stringify(this.players)); } catch (e) {}
+      },
+
+      total(p) { return p.scores.reduce((a, b) => a + b, 0); },
+
+      addPoint(pIdx, stageIdx, delta) {
+        this.players[pIdx].scores[stageIdx] = Math.max(0, this.players[pIdx].scores[stageIdx] + delta);
+        this.save();
+        SoundFX.woodTap();
+        this.renderModal();
+        this.renderPreview();
+      },
+
+      addPlayer() {
+        if (this.players.length >= 8) { Notify.toast('Tối đa 8 Hiệp Sĩ trong chiến dịch!', 'honey'); return; }
+        this.players.push({ name: `Người chơi ${this.players.length + 1}`, scores: [0, 0, 0, 0] });
+        this.save(); this.renderModal(); this.renderPreview();
+      },
+
+      removePlayer(idx) {
+        if (this.players.length <= 2) return;
+        this.players.splice(idx, 1);
+        this.save(); this.renderModal(); this.renderPreview();
+      },
+
+      resetScores() {
+        this.players.forEach((p) => { p.scores = [0, 0, 0, 0]; });
+        this.save(); this.renderModal(); this.renderPreview();
+        Notify.toast('Đã đặt lại điểm chiến dịch 4 chặng!', 'honey');
+      },
+
+      openModal() {
+        this.renderModal();
+        const m = document.getElementById('campaign-modal');
+        m.classList.remove('hidden'); m.classList.add('flex');
+      },
+
+      closeModal() {
+        const m = document.getElementById('campaign-modal');
+        m.classList.add('hidden'); m.classList.remove('flex');
+      },
+
+      renderPreview() {
+        const box = document.getElementById('hub-campaign-preview');
+        if (!box) return;
+        const ranked = [...this.players].sort((a, b) => this.total(b) - this.total(a)).slice(0, 4);
+        box.innerHTML = ranked.map((p, idx) => `
+          <div class="flex items-center justify-between">
+            <span class="font-semibold text-cocoa">${idx === 0 ? '👑' : `${idx + 1}.`} ${esc(p.name)}</span>
+            <span class="font-bold text-[#855B14]">${this.total(p)} điểm</span>
+          </div>
+        `).join('');
+      },
+
+      renderModal() {
+        const body = document.getElementById('campaign-modal-body');
+        if (!body) return;
+        const leader = [...this.players].sort((a, b) => this.total(b) - this.total(a))[0];
+
+        body.innerHTML = `
+          <div class="p-3.5 rounded-2xl bg-honeyBg border border-honey flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p class="text-[11px] font-bold uppercase text-[#855B14]">Đang dẫn đầu ngôi vương</p>
+              <p class="font-serif text-lg font-bold text-cocoa">👑 ${esc(leader.name)} (${this.total(leader)} điểm)</p>
+            </div>
+            <div class="flex gap-1.5">
+              <button onclick="Campaign.addPlayer()" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-ivory border border-honey text-cocoa">+ Thêm người</button>
+              <button onclick="Campaign.resetScores()" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-creamDeep border border-chestnut text-sepia">↺ Reset</button>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-chestnut text-sepia">
+                  <th class="py-2 text-left">Hiệp Sĩ</th>
+                  ${this.stages.map((st) => `<th class="py-2 text-center">${st}</th>`).join('')}
+                  <th class="py-2 text-center font-bold text-cocoa">Tổng</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-chestnut">
+                ${this.players.map((p, pIdx) => `
+                  <tr>
+                    <td class="py-2 pr-2">
+                      <input type="text" value="${esc(p.name)}" oninput="Campaign.players[${pIdx}].name=this.value; Campaign.save(); Campaign.renderPreview();" class="w-28 bg-cream border border-chestnut rounded-lg px-2 py-1 text-xs font-bold text-cocoa"/>
+                    </td>
+                    ${p.scores.map((sc, sIdx) => `
+                      <td class="py-2 text-center">
+                        <div class="inline-flex items-center gap-1 bg-cream rounded-lg border border-chestnut px-1 py-0.5">
+                          <button onclick="Campaign.addPoint(${pIdx},${sIdx},-1)" class="w-5 h-5 rounded hover:bg-chestnut/50 font-bold">-</button>
+                          <span class="w-4 font-bold text-cocoa">${sc}</span>
+                          <button onclick="Campaign.addPoint(${pIdx},${sIdx},1)" class="w-5 h-5 rounded hover:bg-honey/50 font-bold">+</button>
+                        </div>
+                      </td>
+                    `).join('')}
+                    <td class="py-2 text-center font-serif text-base font-bold text-[#855B14]">${this.total(p)}</td>
+                    <td class="py-2 text-right">
+                      ${this.players.length > 2 ? `<button onclick="Campaign.removePlayer(${pIdx})" class="text-sepia hover:text-[#943B3B] px-1">✕</button>` : ''}
+                    </td>
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+          <p class="text-[11px] text-sepia italic">Gợi ý: Hạng 1 mỗi chặng +3 điểm, Hạng 2 +2 điểm, hoàn thành nhiệm vụ phụ +1 điểm.</p>
+        `;
+      }
+    };
+
+    /* ============================================================
+       7. TRỌNG TÀI LUẬT AI (GEMINI API + FALLBACK NGOẠI TUYẾN)
+       ============================================================ */
+    const AIReferee = {
+      history: [],
+      loading: false,
+
+      systemInstruction: `Bạn là Trọng Tài Luật AI thân thiện, súc tích và chính xác tuyệt đối của bộ boardgame 4-trong-1 "THE LAST KINGDOM – VƯƠNG QUỐC KHÔNG NGÔI" (nhóm UETup). Trả lời trong 3–5 dòng tiếng Việt rõ ràng dựa trên đúng luật chính thức:
+1. THE ROAD TO THE CROWN: Mỗi người 1 quân xuất phát tại ô cùng màu; tung xúc xắc đi số bước tương ứng; vào Ô Quà bốc Thẻ Thưởng, vào Ô Bom bốc Thẻ Phạt (Thẻ hành động thao tác ngay, Thẻ vật phẩm giữ lại; dùng xong trả lại tập thẻ tương ứng và trộn đều); ai tới Cung Điện to ở chính giữa trước thắng trước.
+2. BLOOD BANQUET (4–8 người): 5 vai trò — Assassin (Ám Sát: đêm chọn 1 nạn nhân), Royal Guard (Hiệp Sĩ: bảo vệ 1 người, KHÔNG tự chọn mình 2 đêm liên tiếp), Seer (Hiệp Sĩ: soi phe 1 người), Apothecary (Hiệp Sĩ: có 2 bình dùng 1 lần cả ván là 1 cứu & 1 độc; không có ở bàn 4 người), Knight (Hiệp Sĩ: không năng lực đêm). Ban đêm gọi Royal Guard -> Seer -> Assassin -> Apothecary. Ban ngày công bố nạn nhân (giữ kín vai trò), thảo luận 2–3 phút, đếm 1-2-3 chỉ tay bỏ phiếu loại. Hiệp Sĩ thắng khi diệt hết Ám Sát; Ám Sát thắng khi số Ám Sát sống >= Hiệp Sĩ sống.
+3. KNIGHTS' ARENA (CỜ GÁNH 5×5): Mỗi bên 8 quân xếp dọc mép ngoài; mỗi lượt đi 1 quân 1 ô theo đường kẻ (ngang/dọc/chéo) tới giao điểm trống liền kề. Gánh: đi vào giữa 2 quân địch đối xứng trên 1 đường thẳng -> cả 2 quân địch đổi màu. Vây: bao vây khiến 1 hoặc nhóm quân địch hết nước đi hợp lệ -> toàn bộ quân bị chẹt đổi màu. Mở Gánh: chủ động dâng ô trống dụ địch gánh để lượt sau gánh ngược lật kèo. Thắng khi đồng hóa toàn bộ 16 quân hoặc chẹt hết đường địch.
+4. THE LAST THRONE (ĐẠI SẢNH 6×6): 35 Thẻ Hành Lang úp làm chồng chung, chia mỗi người 3 thẻ, Ấn Tín Vương Quyền đặt ngửa cạnh chồng bài. Lượt 3 bước: (1) Đặt 1 thẻ vào ô trống trước mặt quân mình (xoay 90° tùy ý) -> (2) Trượt quân hết đường nối (mọi quân khác đứng sát ô vừa đặt cũng trượt theo) -> (3) Rút 1 thẻ mới giữ đủ 3 thẻ. Văng khỏi mép ngoài = bị loại; Đâm trực diện 2 quân ngược chiều trên cùng đường = cả 2 bị loại; Bắt buộc sinh tồn; Người bị loại úp bài xáo vào đáy chồng bài. Ấn Tín Vương Quyền: khi chồng bài hết, người đầu tiên không rút được nhận Ấn Tín và ưu tiên rút trước khi có bài trả về. Thắng: Hiệp Sĩ duy nhất trụ lại (Hòa nếu cùng bị loại nước cuối hoặc cùng sống khi đặt kín 35 thẻ).`,
+
+      init() {
+        this.resetChat();
+        const form = document.getElementById('ai-drawer-form');
+        if (form) {
+          form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const inp = document.getElementById('ai-drawer-input');
+            const q = inp.value.trim();
+            if (!q || this.loading) return;
+            inp.value = '';
+            this.ask(q);
+          });
+        }
+      },
+
+      openDrawer() {
+        document.getElementById('ai-drawer-backdrop').classList.remove('hidden');
+        document.getElementById('ai-drawer').classList.remove('translate-x-full');
+      },
+
+      closeDrawer() {
+        document.getElementById('ai-drawer-backdrop').classList.add('hidden');
+        document.getElementById('ai-drawer').classList.add('translate-x-full');
+      },
+
+      resetChat() {
+        this.history = [];
+        const list = document.getElementById('ai-chat-list');
+        if (list) list.innerHTML = '';
+        this.addMsg('model', 'Xin chào các Hiệp Sĩ! Mình là **Trọng Tài Luật AI** của hộp game *The Last Kingdom*. Chọn câu hỏi nhanh phía trên hoặc gõ bất kỳ tình huống nào của cả 4 trò chơi nhé!', 'Sẵn sàng');
+      },
+
+      addMsg(role, text, badge = '') {
+        const list = document.getElementById('ai-chat-list');
+        if (!list) return null;
+        const div = document.createElement('div');
+        const html = esc(text).replace(/\*\*(.*?)\*\*/g, '<strong class="text-cocoa">$1</strong>').replace(/\*(.*?)\*/g, '<em>$1</em>').replace(/\n/g, '<br/>');
+
+        if (role === 'user') {
+          div.className = 'flex justify-end';
+          div.innerHTML = `<div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tr-none bg-cocoa text-ivory text-xs sm:text-sm leading-relaxed">${html}</div>`;
+        } else {
+          div.className = 'flex items-start gap-2';
+          div.innerHTML = `
+            <div class="w-8 h-8 rounded-xl bg-honeyBg border border-honey flex items-center justify-center shrink-0 text-sm">⚖️</div>
+            <div class="max-w-[85%] px-3.5 py-2.5 rounded-2xl rounded-tl-none bg-ivory border border-chestnut text-sepia text-xs sm:text-sm leading-relaxed shadow-sm">
+              ${badge ? `<div class="text-[10px] font-bold text-[#8A611B] mb-1">${badge}</div>` : ''}
+              <div>${html}</div>
+            </div>
+          `;
+        }
+        list.appendChild(div);
+        list.scrollTop = list.scrollHeight;
+        return div;
+      },
+
+      offlineFallback(q) {
+        const s = q.toLowerCase();
+        if (s.includes('royal guard') || s.includes('2 đêm') || s.includes('tự cứu') || s.includes('bảo vệ')) {
+          return '**Blood Banquet — Royal Guard:**\nKhông được phép! Royal Guard có thể bảo vệ 01 người mỗi đêm, nhưng **KHÔNG được tự chọn bảo vệ bản thân 2 đêm liên tiếp**.';
+        }
+        if (s.includes('đâm') || s.includes('tông') || s.includes('trực diện')) {
+          return '**The Last Throne — Đâm Trực Diện:**\nKhi 2 Quân Hiệp Sĩ trượt ngược chiều và tông thẳng vào nhau trên cùng đường nối, **cả hai cùng bị loại ngay lập tức** (và trả bài vào đáy chồng bài). Nếu đó là 2 người cuối cùng thì tính Đồng Chiến Thắng (Hòa)!';
+        }
+        if (s.includes('mở gánh') || s.includes('gánh') || s.includes('vây') || s.includes('arena')) {
+          return '**Knights\' Arena — Binh Pháp Cờ Gánh:**\n• **Mở Gánh:** Chủ động dâng ô trống dụ địch đi vào gánh để lượt sau đáp trả bằng cú gánh ngược lật kèo.\n• Mọi quân bị **Gánh** (kẹp đối xứng) hoặc bị **Vây** (hết lối đi) đều lập tức **đổi màu** về phe bạn!';
+        }
+        if (s.includes('vật phẩm') || s.includes('quà') || s.includes('bom') || s.includes('road')) {
+          return '**The Road to the Crown — Quy Tắc Thẻ:**\nKhi vào Ô Quà (Thẻ Thưởng) hoặc Ô Bom (Thẻ Phạt): Thẻ hành động thao tác ngay, **Thẻ vật phẩm giữ lại** dùng sau. Dùng xong phải **trả thẻ lại tập thẻ tương ứng và trộn đều**.';
+        }
+        if (s.includes('ấn tín') || s.includes('35 thẻ') || s.includes('hết bài')) {
+          return '**The Last Throne — Ấn Tín Vương Quyền:**\nKhi chồng bài 35 thẻ hết sạch, người đầu tiên không rút được thẻ ở Bước 3 sẽ nhận **Ấn Tín Vương Quyền**. Khi có người bị loại trả bài, người giữ Ấn Tín **ưu tiên rút đầu tiên**, rồi theo chiều kim đồng hồ.';
+        }
+        if (s.includes('apothecary') || s.includes('thuốc')) {
+          return '**Blood Banquet — Apothecary:**\nXuất hiện từ bàn 5–8 người (Phe Hiệp Sĩ), sở hữu **02 bình thuốc dùng 1 lần cả ván**: 01 bình cứu người và 01 bình đầu độc.';
+        }
+        return '**Trọng Tài Luật (Tra cứu nhanh):**\nHãy nêu rõ tên trò chơi (*Road to the Crown, Blood Banquet, Knights\' Arena, The Last Throne*) và tình huống tranh cãi để mình trích dẫn đúng luật nhé!';
+      },
+
+      async callGemini(query) {
+        const apiKey = ''; // Môi trường tự cấp khóa API
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+        const payload = {
+          contents: [...this.history.slice(-6), { role: 'user', parts: [{ text: query }] }],
+          systemInstruction: { parts: [{ text: this.systemInstruction }] }
+        };
+
+        const delays = [1000, 2000, 4000];
+        for (let i = 0; i <= delays.length; i++) {
+          try {
+            const res = await fetch(url, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+              const data = await res.json();
+              const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+              if (text) return text.trim();
+            }
+          } catch (e) {}
+          if (i < delays.length) await new Promise((r) => setTimeout(r, delays[i]));
+        }
+        return null;
+      },
+
+      async ask(query) {
+        this.loading = true;
+        this.addMsg('user', query);
+        const waitEl = this.addMsg('model', 'Đang tra cứu bộ luật 4 trò chơi...', 'Đang suy nghĩ');
+        const sendBtn = document.getElementById('ai-drawer-send');
+        if (sendBtn) { sendBtn.disabled = true; sendBtn.classList.add('opacity-60'); }
+
+        const reply = await this.callGemini(query);
+        if (waitEl) waitEl.remove();
+
+        if (reply) {
+          this.history.push({ role: 'user', parts: [{ text: query }] });
+          this.history.push({ role: 'model', parts: [{ text: reply }] });
+          this.addMsg('model', reply, 'Gemini AI');
+        } else {
+          this.addMsg('model', this.offlineFallback(query), 'Luật Nội Bộ');
+        }
+
+        this.loading = false;
+        if (sendBtn) { sendBtn.disabled = false; sendBtn.classList.remove('opacity-60'); }
+      }
+    };
+
+    /* ============================================================
+       8. TRÌNH TẠO TEM QR IN MẶT TRONG NẮP HỘP (PASTEL VINTAGE)
+       ============================================================ */
+    const QRTool = {
+      init() {
+        const inp = document.getElementById('qr-url-input');
+        if (inp && window.location.href.startsWith('http')) {
+          inp.value = window.location.href;
+        }
+        setTimeout(() => this.render(), 250);
+      },
+
+      render() {
+        const url = (document.getElementById('qr-url-input')?.value || 'https://uetup-lastkingdom.app').trim();
+        const caption = (document.getElementById('qr-caption-input')?.value || 'QUÉT ĐỂ HỌC LUẬT 3 PHÚT & GỌI QUẢN TRÒ AI').trim().toUpperCase();
+        const hidden = document.getElementById('qr-hidden-src');
+        if (!hidden) return;
+        hidden.innerHTML = '';
+
+        if (typeof QRCode !== 'undefined') {
+          new QRCode(hidden, {
+            text: url,
+            width: 440,
+            height: 440,
+            colorDark: '#3B2F2A',
+            colorLight: '#FFFDF9',
+            correctLevel: QRCode.CorrectLevel.H
+          });
+        }
+
+        setTimeout(() => {
+          const qrSrc = hidden.querySelector('canvas') || hidden.querySelector('img');
+          this.drawCanvas(qrSrc, url, caption);
+        }, 120);
+      },
+
+      drawCanvas(qrSrc, url, caption) {
+        const canvas = document.getElementById('qr-vintage-canvas');
+        if (!canvas) return;
+        const ctx = canvas.getContext('2d');
+        const W = canvas.width, H = canvas.height;
+
+        // 1. Nền giấy kem Pastel Vintage ấm áp
+        const bg = ctx.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, '#FFFDF9');
+        bg.addColorStop(0.55, '#FDF6E8');
+        bg.addColorStop(1, '#F5E9D6');
+        ctx.fillStyle = bg;
+        ctx.fillRect(0, 0, W, H);
+
+        // 2. Viền đôi cổ điển
+        ctx.strokeStyle = '#C99636';
+        ctx.lineWidth = 8;
+        ctx.strokeRect(28, 28, W - 56, H - 56);
+
+        ctx.strokeStyle = '#D9C3A3';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(46, 46, W - 92, H - 92);
+
+        // 4 họa tiết hình thoi 4 góc
+        ctx.fillStyle = '#C99636';
+        [[46,46],[W-46,46],[46,H-46],[W-46,H-46]].forEach(([x, y]) => {
+          ctx.beginPath();
+          ctx.moveTo(x, y - 12); ctx.lineTo(x + 12, y); ctx.lineTo(x, y + 12); ctx.lineTo(x - 12, y);
+          ctx.closePath(); ctx.fill();
+        });
+
+        // 3. Vương miện trên đỉnh
+        ctx.fillStyle = '#B88326';
+        ctx.beginPath();
+        ctx.moveTo(W/2 - 40, 134); ctx.lineTo(W/2 - 50, 90); ctx.lineTo(W/2 - 18, 112);
+        ctx.lineTo(W/2, 82); ctx.lineTo(W/2 + 18, 112); ctx.lineTo(W/2 + 50, 90); ctx.lineTo(W/2 + 40, 134);
+        ctx.closePath(); ctx.fill();
+        ctx.fillRect(W/2 - 40, 140, 80, 7);
+
+        // 4. Tiêu đề
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#3B2F2A';
+        ctx.font = 'bold 52px "Lora", Georgia, serif';
+        ctx.fillText('THE LAST KINGDOM', W / 2, 218);
+
+        ctx.fillStyle = '#8C6118';
+        ctx.font = '600 24px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('VƯƠNG QUỐC KHÔNG NGÔI • 4-IN-1 BOX', W / 2, 260);
+
+        // Dải 4 chấm màu pastel đại diện 4 trò chơi
+        const dots = ['#F2C879', '#E08E8E', '#7FA6C9', '#84B082'];
+        dots.forEach((col, i) => {
+          ctx.fillStyle = col;
+          ctx.beginPath();
+          ctx.arc(W / 2 - 54 + i * 36, 294, 8, 0, Math.PI * 2);
+          ctx.fill();
+        });
+
+        // 5. Khung đặt QR sắc nét
+        const box = 480, bx = (W - box) / 2, by = 330;
+        ctx.fillStyle = '#FFFDF9';
+        ctx.fillRect(bx, by, box, box);
+        ctx.strokeStyle = '#C99636';
+        ctx.lineWidth = 5;
+        ctx.strokeRect(bx, by, box, box);
+
+        if (qrSrc) {
+          try { ctx.drawImage(qrSrc, bx + 26, by + 26, box - 52, box - 52); } catch (e) {}
+        }
+
+        // 6. Chú thích & thương hiệu
+        ctx.fillStyle = '#3B2F2A';
+        ctx.font = 'bold 24px "Be Vietnam Pro", sans-serif';
+        ctx.fillText(caption.slice(0, 44), W / 2, 875);
+
+        ctx.fillStyle = '#6E5E54';
+        ctx.font = '500 20px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('Road to the Crown • Blood Banquet • Knights\' Arena • Last Throne', W / 2, 922);
+
+        ctx.fillStyle = '#9E6B24';
+        ctx.font = '600 19px monospace';
+        ctx.fillText(url.replace(/^https?:\/\//, '').slice(0, 44), W / 2, 978);
+
+        ctx.fillStyle = '#8C7A6B';
+        ctx.font = '600 17px "Be Vietnam Pro", sans-serif';
+        ctx.fillText('PHYGITAL BOARDGAME EDITION  •  NHÓM UETup', W / 2, 1045);
+      },
+
+      download() {
+        const canvas = document.getElementById('qr-vintage-canvas');
+        if (!canvas) return;
+        const link = document.createElement('a');
+        link.download = 'The-Last-Kingdom-QR-Pastel-Vintage.png';
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+        Notify.toast('⬇️ Đã tải xuống Tem QR nắp hộp (.PNG)!', 'sage');
+      },
+
+      copyUrl() {
+        const inp = document.getElementById('qr-url-input');
+        if (!inp) return;
+        inp.select();
+        inp.setSelectionRange(0, 99999);
+        try {
+          document.execCommand('copy');
+          Notify.toast('📋 Đã sao chép đường dẫn URL!', 'sage');
+        } catch (e) {
+          Notify.toast('Hãy bôi đen đường dẫn và copy thủ công nhé.', 'honey');
+        }
+      }
+    };
+
+    /* ============================================================
+       9. KHỞI CHẠY TOÀN BỘ ỨNG DỤNG KHI TẢI TRANG
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.getVoices();
+          window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+        }
+        App.goTo('hub');
+        RoadGame.init();
+        BloodGame.init();
+        ArenaGame.init();
+        ThroneGame.init();
+        Campaign.init();
+        AIReferee.init();
+        QRTool.init();
+      } catch (err) {
+        console.error('Lỗi khởi tạo ứng dụng:', err);
+      }
+    });
+  </script>
+</body>
+</html>
